@@ -1080,3 +1080,11 @@ R12 小盘点续项：`public/opensearch.xml`（R12bw 落地，R12cm–R12db 先
 - 处理：`opensearch.xml` 在 `Tags` 后补一行 `<AdultContent>false</AdultContent>`，文件 1,359→1,396 B（+37 B）；其余元素一字未改，两条 Url 模板、三条 Image、Language、InputEncoding/OutputEncoding、Contact、LongName、Developer、Attribution 与 Tags 不变。
 - 边界：AdultContent 只被 OpenSearch 消费方读取，不改任何运行时行为；opensearch.xml 是独立静态描述文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。将来站点若引入任何成人内容（本站定位下不应发生），须同步改本元素为 true 并复核全站内容分级口径（已在本节留痕）。
 - 等价证据：改后文件经 XML 解析校验通过、AdultContent 值为 false 且与站点实际内容一致、除新增行外其余内容与改前逐字相同；test 构建 exit=0 且产物 opensearch.xml 与源文件逐字一致；无头 Chrome 冒烟核对 `/?q=json` 搜索落地无回归、首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 XML 且内容与本地一致（验收结果见台账）。
+
+## R12dd 落地（2026-11-29，OpenSearch 补 Query 示例查询声明）
+
+R12 小盘点续项：`public/opensearch.xml`（R12bw 落地，R12cm–R12dc 先后补 Language/OutputEncoding、16/32 图标、rel=self 自引用、Contact、LongName、Developer、Attribution、Tags 与 AdultContent）从未声明 OpenSearch 1.1 定义的 `Query` 元素——该元素以 `role="example"` 给出一个示例查询词，消费方据此向用户演示该搜索提供方的用法、也可作连通性自检；缺了它，描述文件里有模板与各类声明，唯独没有一个能直接套进模板的真实示例。本站的示例事实早已实测固定：`/?q=json` 落地即筛选出 JSON 相关工具（R12bw 起每轮冒烟都在用这条路径），示例词 `json` 套入搜索模板即可真实工作，不编造。
+
+- 处理：`opensearch.xml` 在 `Language` 后补一行 `<Query role="example" searchTerms="json" />`，文件 1,396→1,442 B（+46 B）；其余元素一字未改，两条 Url 模板、三条 Image、Language、InputEncoding/OutputEncoding、Contact、LongName、Developer、Attribution、Tags 与 AdultContent 不变。
+- 边界：Query 只被 OpenSearch 消费方读取，不改任何运行时行为；opensearch.xml 是独立静态描述文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。将来首页搜索参数名或示例词口径变更时，须与搜索模板 `?q={searchTerms}` 一并同步复核本行（已在本节留痕）。
+- 等价证据：改后文件经 XML 解析校验通过、Query 的 role/searchTerms 逐项核对、除新增行外其余内容与改前逐字相同；test 构建 exit=0 且产物 opensearch.xml 与源文件逐字一致；无头 Chrome 冒烟核对 `/?q=json` 搜索落地无回归、首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 XML 且内容与本地一致（验收结果见台账）。
