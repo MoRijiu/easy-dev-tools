@@ -1152,3 +1152,11 @@ R12 小盘点续项：`public/icons/mask-icon.svg` 是 Safari 固定标签页的
 - 处理：`mask-icon.svg` 在根元素后补一行 `<title>极速开发工具箱</title>`（值与上述各通道站名逐字一致），文件 746→785 B（+39 B，纯插入 1 行）；单色剪影图形、注释与尺寸一字未改。
 - 边界：`<title>` 只被 SVG 消费方读取，Safari 把该文件作单色遮罩剪影使用、渲染不受 title 影响，不改任何运行时行为；mask-icon.svg 是独立静态文件、不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod（落地同为 2026-11-29）。将来站名变更时，须与 index.html title、Manifest name、JSON-LD name 与 favicon.svg 的 `<title>` 一并同步复核本行（已在本节留痕）。至此全站两份 SVG 图标均有 `<title>`，后续轮次不应再在图标文件上编造新声明。
 - 等价证据：改后文件经 XML 解析校验通过、title 为根元素首个子元素且值与站名逐字一致、diff 为纯插入；test 构建 exit=0 且产物 mask-icon.svg 与源文件逐字一致；无头 Chrome 冒烟核对 mask-icon title 解析无误、首页/工具页 JSON-LD 与面包屑按页同步无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 SVG 且内容与本地一致（验收结果见台账）。
+
+## R12dm 落地（2026-11-29，humans.txt 技术栈对齐 README）
+
+R12 小盘点续项：`public/humans.txt`（R12bv 落地）的 SITE 段 `Technology` 只列 Vue 3、Vite、Vue Router 三项，与 README 技术栈不一致——README（R12r 已同步）列四项，第四项是二维码生成与解码库 `qrcode / jsQR`，且 `package.json` 的 dependencies 里确有 qrcode 与 jsqr 两个运行时依赖（分别供二维码生成页与二维码解码页使用）。R12bv 落地说明曾称 humans 技术栈「与 README 技术栈一致」，实际漏了这一项；读 humans.txt 了解站点技术构成的消费方会以为本站没有二维码库依赖。与 R12cr 给 security.txt 对齐语言精度同族，这次缺的是同一技术栈事实在 humans 通道里的完整声明本身；不新造技术项。
+
+- 处理：`humans.txt` 的 `Technology: Vue 3, Vite, Vue Router` 改为 `Technology: Vue 3, Vite, Vue Router, qrcode, jsQR`（qrcode/jsQR 写法与 package.json 的依赖名逐字一致），文件 324→338 B（+14 B，单行修改）；其余各行一字未改。
+- 边界：Technology 只被 humans.txt 消费方读取，不改任何运行时行为；humans.txt 是独立静态文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod（落地同为 2026-11-29）。将来增删运行时依赖时，须与 README 技术栈与 package.json 一并同步复核本行（已在本节留痕）。
+- 等价证据：改后 Technology 四项与 README 技术栈四项及 package.json 依赖逐项一致、diff 为单行；test 构建 exit=0 且产物 humans.txt 与源文件逐字一致；无头 Chrome 冒烟核对首页/工具页 JSON-LD 与面包屑按页同步无回归、404 移除与恢复、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上 humans.txt 须返回 text/plain 且内容与本地一致（验收结果见台账）。
