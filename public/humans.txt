@@ -4,6 +4,7 @@ GitHub: https://github.com/MoRijiu
 Contact: 1092257069@qq.com
 
 /* SITE */
+Last update: 2026/11/29
 Site: 极速开发工具箱 (Easy Dev Tools)
 URL: https://tools.morijiu.cn/
 Repository: https://github.com/MoRijiu/easy-dev-tools

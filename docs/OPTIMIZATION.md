@@ -992,3 +992,11 @@ R12 小盘点续项：`public/.well-known/security.txt`（R12bu 落地）的 `Pr
 - 处理：`security.txt` 的 `Preferred-Languages: zh` 改为 `zh-CN`（与上述六处逐字一致），文件 153→156 B（+3 B）；其余三行（Contact/Expires/Canonical）一字未改。
 - 边界：Preferred-Languages 只被 security.txt 消费方读取，不改任何运行时行为；security.txt 是独立静态文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。Expires 仍为 2027-11-28、到期前须续期（R12bu 留痕不变）；将来站点主语言变更时，须与 html lang、Manifest lang、hreflang、OpenSearch Language 一并同步复核本行（已在本节留痕）。
 - 等价证据：改后文件按 RFC 9116 字段格式逐行校验通过、Preferred-Languages 为 zh-CN 且与六处语言声明逐项一致、Expires 可解析且在未来一年内、除本行外其余行与改前逐字相同；test 构建 exit=0 且产物 security.txt 与源文件逐字一致；无头 Chrome 冒烟核对首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 text/plain 且内容与本地一致（验收结果见台账）。
+
+## R12cs 落地（2026-11-29，humans.txt 补 Last update 日期声明）
+
+R12 小盘点续项：`public/humans.txt`（R12bv 落地）的 SITE 段有 Site/URL/Repository/Language/Technology/License 六项，却没有任何日期——humanstxt.org 的 SITE 段惯例首项即 `Last update`（站点信息最后更新日期），读者与抓取方无从判断这份团队/站点信息的新旧。而全站日期口径刚在 R12bt 校准到同一天：JSON-LD `dateModified` 与 sitemap 全部 `lastmod` 均为 2026-11-29，gpc.json 的 `lastUpdate` 亦为 2026-11-29，唯独 humans.txt 缺这一项。与 R12bt 同族，这次缺的是同一日期事实在 humans 通道的声明本身；不虚构 Standards/Components 等本站未单独维护的字段。
+
+- 处理：SITE 段首行补 `Last update: 2026/11/29`（humanstxt.org 惯例的 YYYY/MM/DD 格式，日期与 R12bt 校准口径一致），文件 300→324 B（+24 B）；TEAM 段与其余六行一字未改。
+- 边界：Last update 只被 humans.txt 读者与消费方读取，不改任何运行时行为；humans.txt 是独立静态文件、不是页面，不进 sitemap。按 R12bt 口径，本行日期与 JSON-LD dateModified、sitemap lastmod 同属「站点信息校准日」：将来任一处刷新校准日期时，须同步复核本行，避免三处日期再次漂移（已在本节留痕）。
+- 等价证据：改后文件逐行核对除新增行外与改前逐字相同、日期与 dateModified/lastmod/gpc lastUpdate 三处逐项一致（均为 2026-11-29）；test 构建 exit=0 且产物 humans.txt 与源文件逐字一致；无头 Chrome 冒烟核对首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 text/plain 且内容与本地一致（验收结果见台账）。
