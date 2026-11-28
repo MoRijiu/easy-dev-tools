@@ -984,3 +984,11 @@ R12 小盘点续项：`public/opensearch.xml` 在 R12co 补了 16×16 favicon �
 - 处理：`opensearch.xml` 在既有 16 Image 后补一行 32×32 Image：`width="32"`、`height="32"`、`type="image/x-icon"`、地址为正式域名下的 `/favicon.ico`（与 ICO 目录实测 32 档及 index.html 的 type 逐项一致），文件 764→861 B（+97 B）；其余元素一字未改，16/192 Image 与 Url 模板不变。
 - 边界：Image 只被 OpenSearch 消费方读取，不改任何运行时行为；opensearch.xml 是独立静态描述文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。将来 favicon.ico 的内含尺寸或格式变更时，须同步复核 16/32 两行（已在本节留痕）。
 - 等价证据：改后文件经 XML 解析校验通过、三条 Image 的尺寸/类型与对应文件实测逐项一致（ICO 目录含 16/32/48 三档、icon-192 为 192×192 PNG）、除新增行外其余元素与改前逐项相同；test 构建 exit=0 且产物 opensearch.xml 与源文件逐字一致；无头 Chrome 冒烟核对 `/?q=json` 搜索落地无回归、首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 XML 且内容与本地一致（验收结果见台账）。
+
+## R12cr 落地（2026-11-29，security.txt Preferred-Languages 对齐 zh-CN）
+
+R12 小盘点续项：`public/.well-known/security.txt`（R12bu 落地）的 `Preferred-Languages` 写的是泛称 `zh`，是全站唯一一处不带地区码的语言声明——其余通道早已统一为 `zh-CN`：`<html lang="zh-CN">`、JSON-LD `inLanguage`、Manifest `lang`、hreflang、humans.txt 的 `Language` 与 OpenSearch 的 `Language`（R12cm）六处逐字一致。RFC 9116 的 Preferred-Languages 取 RFC 5646 语言标签，`zh` 本身合法但精度低于站点实际的简体中文（中国）口径，安全研究者按此联系时得到的语言预期与站点其余通道不一致。与 R12cm 给 OpenSearch 补 Language 同族，这次缺的是同一语言事实在安全联系通道里的精度对齐本身；不改联系方式、不改有效期。
+
+- 处理：`security.txt` 的 `Preferred-Languages: zh` 改为 `zh-CN`（与上述六处逐字一致），文件 153→156 B（+3 B）；其余三行（Contact/Expires/Canonical）一字未改。
+- 边界：Preferred-Languages 只被 security.txt 消费方读取，不改任何运行时行为；security.txt 是独立静态文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。Expires 仍为 2027-11-28、到期前须续期（R12bu 留痕不变）；将来站点主语言变更时，须与 html lang、Manifest lang、hreflang、OpenSearch Language 一并同步复核本行（已在本节留痕）。
+- 等价证据：改后文件按 RFC 9116 字段格式逐行校验通过、Preferred-Languages 为 zh-CN 且与六处语言声明逐项一致、Expires 可解析且在未来一年内、除本行外其余行与改前逐字相同；test 构建 exit=0 且产物 security.txt 与源文件逐字一致；无头 Chrome 冒烟核对首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 text/plain 且内容与本地一致（验收结果见台账）。
