@@ -1120,3 +1120,11 @@ R12 小盘点续项：本站的许可事实早已在两个通道里声明——�
 - 处理：`index.html` 在 Humans 段后补 `<!-- License -->` 与一行 `<link rel="license" href="https://github.com/MoRijiu/easy-dev-tools/blob/main/LICENSE" />`（href 与 JSON-LD 的 `license` 字段逐字一致），文件 10,450→10,566 B（+116 B）；其余内容一字未改，JSON-LD 的 license 字段保留（两通道并存、取值一致）。
 - 边界：rel="license" 只被许可消费方读取，不改任何运行时行为，路由守卫不碰它、各页（含 404）静态一致，与 canonical 等按页同步项不同族、不进守卫。落地日 2026-11-29 与现行 JSON-LD `dateModified`、sitemap `lastmod` 同日，按 R12bt 口径无需再刷新日期。将来许可类型或 LICENSE 地址变更时，须与 JSON-LD license 字段、humans.txt 的 License 行一并同步复核本行（已在本节留痕）。
 - 等价证据：改后文件经核对 rel="license" 恰一份且 href 与 JSON-LD license 逐字一致、JSON-LD 仍可解析、diff 为纯插入；test 构建 exit=0 且产物 index.html 与源文件一致；无头 Chrome 冒烟核对 license 声明在首页/工具页/404 均在位且单份、JSON-LD 与面包屑按页同步无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上 index.html 须与本地一致（验收结果见台账）。
+
+## R12di 落地（2026-11-29，JSON-LD Organization 补 email 联系声明）
+
+R12 小盘点续项：`index.html` 的 JSON-LD（WebApplication）里 `author` 与 `publisher` 两处 Organization（同一 `@id` 的组织实体，R12cf–R12cg 先后补 logo 的 ImageObject 形态与 description）有名称、说明、官网与 logo，唯独没有 Schema.org 为 Organization 定义的 `email`——结构化数据消费方从这份数据里无从得知组织的联系邮箱。本站的联系邮箱早已在五个公开通道里声明且口径一致：关于页与页脚的 `mailto:` 链接、`humans.txt` 的 Contact、`security.txt` 的 Contact 与 OpenSearch 的 Contact（R12cx），唯独结构化数据通道缺这一项。与 R12cx 给 OpenSearch 补 Contact 同族，这次缺的是同一联系事实在 JSON-LD 通道里的声明本身；不引入任何此前未公开的地址。
+
+- 处理：两处 Organization 各在 `url` 后补一行 `"email": "1092257069@qq.com"`（值与上述五处逐字一致），`index.html` 10,566→10,642 B（+76 B，两行纯插入）；其余字段一字未改，两处 Organization 的其余键与顺序不变。
+- 边界：email 只被结构化数据消费方读取，不改任何运行时行为；路由守卫的 syncJsonLd 经 JSON 解析后回写、只改写顶层 url/description/softwareVersion/featureList，author/publisher 对象原样保留，404 移除与模板恢复逻辑不受影响。落地日 2026-11-29 与现行 JSON-LD `dateModified`、sitemap `lastmod` 同日，按 R12bt 口径无需再刷新日期。将来联系邮箱变更时，须与关于页、页脚、humans.txt、security.txt 与 OpenSearch Contact 一并同步复核这两行（已在本节留痕）。
+- 等价证据：改后 JSON-LD 经 JSON 解析校验通过、author 与 publisher 的 email 均与关于页 mailto 逐字一致、diff 为纯插入（2 行新增 0 行删除）；test 构建 exit=0 且产物 index.html 与源文件一致；无头 Chrome 冒烟核对工具页 JSON-LD 的两处 email 保留且 url/description 按页同步无回归、面包屑无回归、404 移除与恢复无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上 index.html 须与本地一致（验收结果见台账）。
