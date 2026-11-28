@@ -1064,3 +1064,11 @@ R12 小盘点续项：`public/opensearch.xml`（R12bw 落地，R12cm–R12cz 先
 - 处理：`opensearch.xml` 在 `Developer` 后补一行 `<Attribution>© 2026 morijiu.cn</Attribution>`（值与页脚/关于页的版权口径逐字一致，年份取当前年份 2026），文件 1,126→1,174 B（+48 B）；其余元素一字未改，两条 Url 模板、三条 Image、Language、Contact、LongName 与 Developer 不变。
 - 边界：Attribution 只被 OpenSearch 消费方读取，不改任何运行时行为；opensearch.xml 是独立静态描述文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。将来年份滚动或版权口径变更时，须与页脚/关于页一并同步复核本行（已在本节留痕）。
 - 等价证据：改后文件经 XML 解析校验通过、Attribution 值与页脚/关于页版权口径逐字一致、其余元素与改前逐项相同；test 构建 exit=0 且产物 opensearch.xml 与源文件逐字一致；无头 Chrome 冒烟核对 `/?q=json` 搜索落地无回归、首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 XML 且内容与本地一致（验收结果见台账）。
+
+## R12db 落地（2026-11-29，OpenSearch 补 Tags 标签声明）
+
+R12 小盘点续项：`public/opensearch.xml`（R12bw 落地，R12cm–R12da 先后补 Language/OutputEncoding、16/32 图标、rel=self 自引用、Contact、LongName、Developer 与 Attribution）从未声明 OpenSearch 1.1 定义的 `Tags` 元素——该元素给出与搜索内容关联的空格分隔标签，消费方据此对搜索提供方做主题归类与推荐；缺了它，搜索描述通道里有名称、联系、维护者与署名，唯独没有主题标签。本站的主题关键词事实早已公开且口径统一：`index.html` 的 meta `keywords` 与 JSON-LD 的 `keywords` 均为同一组 12 个词（开发工具/在线工具/JSON格式化/Base64编码/URL编码/时间戳转换/UUID生成器/二维码生成/密码生成器/哈希计算/图片压缩/开发者工具箱），唯独搜索描述通道缺这一项。与 R12cx–R12da 给同一文件补声明同族，这次缺的是同一组主题关键词在搜索描述通道里的标签声明本身；不新造词。
+
+- 处理：`opensearch.xml` 在 `Attribution` 后补一行 `<Tags>开发工具 在线工具 JSON格式化 Base64编码 URL编码 时间戳转换 UUID生成器 二维码生成 密码生成器 哈希计算 图片压缩 开发者工具箱</Tags>`（Tags 按规范以空格分隔，词序与取值与 meta keywords/JSON-LD keywords 逐项一致、仅分隔符由逗号改为空格），文件 1,174→1,359 B（+185 B）；其余元素一字未改，两条 Url 模板、三条 Image、Language、Contact、LongName、Developer 与 Attribution 不变。
+- 边界：Tags 只被 OpenSearch 消费方读取，不改任何运行时行为；opensearch.xml 是独立静态描述文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。将来站点 keywords 变更时，须与 index.html 的 meta keywords 与 JSON-LD keywords 一并同步复核本行（已在本节留痕）。
+- 等价证据：改后文件经 XML 解析校验通过、Tags 的 12 个词与 meta keywords 逐项逐字一致、除新增行外其余内容与改前逐字相同；test 构建 exit=0 且产物 opensearch.xml 与源文件逐字一致；无头 Chrome 冒烟核对 `/?q=json` 搜索落地无回归、首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 XML 且内容与本地一致（验收结果见台账）。
