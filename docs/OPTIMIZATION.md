@@ -1096,3 +1096,11 @@ R12 小盘点续项：`public/opensearch.xml`（R12bw 落地，R12cm–R12dd 先
 - 处理：`opensearch.xml` 在 `AdultContent` 后补一行 `<SyndicationRight>open</SyndicationRight>`（与 AdultContent 同组、位于内容政策声明区），文件 1,442→1,486 B（+44 B）；其余元素一字未改，两条 Url 模板、三条 Image、Language、Query、InputEncoding/OutputEncoding、Contact、LongName、Developer、Attribution、Tags 与 AdultContent 不变。
 - 边界：SyndicationRight 只被 OpenSearch 消费方读取，不改任何运行时行为；opensearch.xml 是独立静态描述文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。将来站点若改为登录后才可访问或限制结果分发（本站定位下不应发生），须同步改本元素为 limited/private 并复核全站公开口径（已在本节留痕）。
 - 等价证据：改后文件经 XML 解析校验通过、SyndicationRight 值为 open 且与站点公开访问事实一致、除新增行外其余内容与改前逐字相同；test 构建 exit=0 且产物 opensearch.xml 与源文件逐字一致；无头 Chrome 冒烟核对 `/?q=json` 搜索落地无回归、首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 XML 且内容与本地一致（验收结果见台账）。
+
+## R12df 落地（2026-11-29，sitemap 补 xhtml hreflang 语言版本标注）
+
+R12 小盘点续项：`public/sitemap.xml` 的 74 条 URL 只有 loc/lastmod/changefreq/priority，从未按 sitemap 协议的 xhtml 扩展声明各页的语言版本——R12ca 给 HTML 头补了 hreflang、R12ct 又让守卫按页同步，但那两条静态值恒指首页、按页值靠 JS 执行后才成立；只读 sitemap 的爬虫（不跑 JS 的那类）拿不到任何一页的 hreflang。本站是单语言站点，各页的 zh-CN 与 x-default 版本即页面自身（与 R12ct 守卫口径一致：两条取值等于 canonical），事实明确，只是从未在 sitemap 通道里声明。与 R12ct 同族，这次缺的是同一组语言版本事实在站点地图通道里的按页标注本身；不编造其他语言版本。
+
+- 处理：`sitemap.xml` 的 urlset 补 `xmlns:xhtml` 命名空间声明，每条 `<url>` 在 loc 后补两行 `<xhtml:link rel="alternate" hreflang="zh-CN" href="该页 URL"/>` 与 `hreflang="x-default"`（href 与本条 loc 逐字相同），文件 13,547→29,038 B（+15,491 B，149 行纯插入）；loc/lastmod/changefreq/priority 与顺序一字未改。
+- 边界：xhtml:link 只被搜索引擎读取，不改任何运行时行为；HTML 头的 hreflang 与守卫按页同步（R12ca/R12ct）不变，三处口径一致（单语言、两条同值、等于 canonical）。将来新增页面时须同步补这两行；将来若真推出多语言版本，须把各版本真实 URL 分别写入、不得再共用同一 URL（已在本节留痕）。按 R12bt 口径，本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod（页面内容未变、仅补通道标注，且 lastmod 本就是 2026-11-29 同日）。
+- 等价证据：改后文件经 XML 解析校验通过、74 条 url 每条恰有两条 xhtml:link 且 hreflang/href 与本条 loc 逐项一致、diff 为纯插入（原有行零改动）；test 构建 exit=0 且产物 sitemap.xml 与源文件逐字一致；无头 Chrome 冒烟核对 HTML 通道 hreflang 按页同步无回归、JSON-LD 按页同步/404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上 sitemap 须返回 XML 且内容与本地一致（验收结果见台账）。

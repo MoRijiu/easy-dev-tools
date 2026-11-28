@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
@@ -7,6 +8,8 @@
   <!-- 首页 -->
   <url>
     <loc>https://tools.morijiu.cn/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -15,6 +18,8 @@
   <!-- 关于页面 -->
   <url>
     <loc>https://tools.morijiu.cn/about</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/about"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -23,42 +28,56 @@
   <!-- 文本处理工具 -->
   <url>
     <loc>https://tools.morijiu.cn/text/json-formatter</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/json-formatter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/json-formatter"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/base64</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/base64"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/base64"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/url-encode</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/url-encode"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/url-encode"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/url-parser</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/url-parser"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/url-parser"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/user-agent</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/user-agent"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/user-agent"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/line-tools</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/line-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/line-tools"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/markdown</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/markdown"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/markdown"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -66,6 +85,8 @@
 
   <url>
     <loc>https://tools.morijiu.cn/text/case-converter</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/case-converter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/case-converter"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -74,18 +95,24 @@
   <!-- 格式转换工具 -->
   <url>
     <loc>https://tools.morijiu.cn/converter/timestamp</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/timestamp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/timestamp"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/color-converter</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/color-converter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/color-converter"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/unit-converter</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/unit-converter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/unit-converter"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -94,42 +121,56 @@
   <!-- 生成器工具 -->
   <url>
     <loc>https://tools.morijiu.cn/generator/uuid</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/generator/uuid"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/generator/uuid"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/generator/uuid-parser</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/generator/uuid-parser"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/generator/uuid-parser"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/generator/snowflake</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/generator/snowflake"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/generator/snowflake"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/generator/nanoid</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/generator/nanoid"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/generator/nanoid"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/generator/qrcode</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/generator/qrcode"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/generator/qrcode"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/generator/password</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/generator/password"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/generator/password"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/generator/lorem-ipsum</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/generator/lorem-ipsum"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/generator/lorem-ipsum"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -138,66 +179,88 @@
   <!-- 加密解密工具 -->
   <url>
     <loc>https://tools.morijiu.cn/crypto/hash</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/crypto/hash"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/crypto/hash"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/crypto/aes</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/crypto/aes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/crypto/aes"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/cron-parser</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/cron-parser"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/cron-parser"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/base-converter</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/base-converter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/base-converter"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/json-csv</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/json-csv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/json-csv"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/yaml-json</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/yaml-json"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/yaml-json"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/env-json</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/env-json"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/env-json"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/unicode-html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/unicode-html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/unicode-html"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/text-diff</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/text-diff"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/text-diff"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/regex-tester</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/regex-tester"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/regex-tester"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/crypto/jwt-decoder</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/crypto/jwt-decoder"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/crypto/jwt-decoder"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -206,258 +269,344 @@
   <!-- 图片工具 -->
   <url>
     <loc>https://tools.morijiu.cn/image/image-compress</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/image/image-compress"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/image/image-compress"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/image/image-converter</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/image/image-converter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/image/image-converter"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/image/qrcode-decoder</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/image/qrcode-decoder"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/image/qrcode-decoder"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/sql-formatter</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/sql-formatter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/sql-formatter"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/xml-formatter</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/xml-formatter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/xml-formatter"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/css-formatter</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/css-formatter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/css-formatter"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/html-formatter</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/html-formatter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/html-formatter"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/cidr-calculator</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/cidr-calculator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/cidr-calculator"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/json-to-ts</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/json-to-ts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/json-to-ts"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/text-stats</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/text-stats"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/text-stats"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/date-calculator</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/date-calculator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/date-calculator"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/http-status</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/http-status"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/http-status"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/keycode-finder</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/keycode-finder"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/keycode-finder"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/semver</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/semver"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/semver"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/json-escape</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/json-escape"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/json-escape"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/jsonpath</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/jsonpath"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/jsonpath"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/toml-json</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/toml-json"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/toml-json"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/curl-parser</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/curl-parser"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/curl-parser"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/docker-run</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/docker-run"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/docker-run"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/chmod-calculator</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/chmod-calculator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/chmod-calculator"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/mime-type</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/mime-type"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/mime-type"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/port-finder</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/port-finder"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/port-finder"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/ascii-table</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/ascii-table"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/ascii-table"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/encoding-converter</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/encoding-converter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/encoding-converter"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/ip-address</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/ip-address"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/ip-address"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/data-size</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/data-size"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/data-size"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/color-contrast</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/color-contrast"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/color-contrast"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/css-gradient</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/css-gradient"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/css-gradient"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/css-box-shadow</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/css-box-shadow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/css-box-shadow"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/punycode</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/punycode"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/punycode"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/luhn-checker</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/luhn-checker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/luhn-checker"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/crypto/jwt-encoder</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/crypto/jwt-encoder"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/crypto/jwt-encoder"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/crypto/hmac-generator</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/crypto/hmac-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/crypto/hmac-generator"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/css-units</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/css-units"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/css-units"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/crypto/password-strength</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/crypto/password-strength"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/crypto/password-strength"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/rmb-capital</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/rmb-capital"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/rmb-capital"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/generator/random-number</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/generator/random-number"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/generator/random-number"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/markdown-table</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/markdown-table"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/markdown-table"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/width-converter</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/width-converter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/width-converter"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/slug-generator</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/slug-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/slug-generator"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/converter/timezone-converter</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/converter/timezone-converter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/converter/timezone-converter"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/generator/ulid</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/generator/ulid"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/generator/ulid"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.morijiu.cn/text/morse-code</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.morijiu.cn/text/morse-code"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.morijiu.cn/text/morse-code"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
