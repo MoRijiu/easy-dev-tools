@@ -1024,3 +1024,11 @@ R12 小盘点续项：`public/site.webmanifest` 早已声明 `prefer_related_app
 - 处理：`site.webmanifest` 在 `prefer_related_applications` 后补 `"related_applications":[]`（空数组，与 prefer=false 配套：无相关应用可推荐、且即使将来有也不优先），文件 1,753→1,779 B（+26 B）；其余键一字未改、顺序不变。
 - 边界：related_applications 只被 PWA 安装/推荐逻辑读取，不改任何运行时行为；site.webmanifest 是独立静态描述文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。将来本站真推出原生应用时，须在此数组补真实条目并同步复核 prefer_related_applications 的取值（已在本节留痕）。
 - 等价证据：改后文件经 JSON 解析校验通过、related_applications 为空数组且与 prefer_related_applications:false 配套、除新增键外其余键与改前逐项相同；test 构建 exit=0 且产物 site.webmanifest 与源文件逐字一致；无头 Chrome 冒烟核对 Manifest 其余字段无回归、首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）。
+
+## R12cw 落地（2026-11-29，Manifest shortcuts 补 description 说明）
+
+R12 小盘点续项：`public/site.webmanifest` 的 `shortcuts` 四条快捷方式（R12ac 落地）只有 name/url/icons，没有 W3C Web App Manifest 为快捷方式条目定义的 `description`——已安装 PWA 的长按/右键快捷菜单与无障碍消费方只能看到工具名，无从得知每个快捷方式具体做什么。这四个工具的说明事实早已在唯一数据源里固定：`src/router/tools-config.js` 中四者的 `description`（JSON格式化「格式化和验证JSON数据」、Base64编解码「Base64编码和解码工具」、时间戳转换「时间戳与日期时间互转」、UUID生成器「生成UUID/GUID，支持v4随机与v7时间有序」），只是从未在 Manifest 通道里声明。与 R12ci–R12ck 给结构化数据补说明文字同族，这次缺的是同一组工具说明在快捷方式通道的声明本身；不新造文案、与 tools-config 逐字一致。
+
+- 处理：四条 shortcut 各在 `name` 后补 `description` 一行，值与 tools-config 对应工具的 `description` 逐字一致，文件 1,779→1,981 B（+202 B）；其余键与 shortcut 的 name/url/icons 一字未改、顺序不变。
+- 边界：description 只被 PWA 快捷菜单与无障碍消费方读取，不改任何运行时行为；site.webmanifest 是独立静态描述文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。将来任一工具在 tools-config 改说明或增删快捷方式时，须同步复核对应条目的 description（已在本节留痕）。
+- 等价证据：改后文件经 JSON 解析校验通过、四条 description 与 tools-config 逐项逐字一致、除新增 description 外其余键及 shortcut 的 name/url/icons 与改前逐项相同；test 构建 exit=0 且产物 site.webmanifest 与源文件逐字一致；无头 Chrome 冒烟核对 Manifest 其余字段无回归、首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）。
