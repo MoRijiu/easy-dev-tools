@@ -170,6 +170,47 @@ const syncJsonLd = (to, url) => {
   }
 }
 
+// 面包屑结构化数据按页同步（R12dg）：本站此前只有一份 WebApplication
+// JSON-LD，没有 BreadcrumbList——渲染型爬虫与搜索结果无从得知工具页在
+// 站内的层级（首页 › 工具），只能把每个工具页当孤立页面。分类没有独立
+// 页面（首页 chips 只是筛选、无分类 URL），不硬造中间层链接，只给
+// 两级：首页 › 当前页（工具名取 tools-config、关于页为「关于」）。
+// 首页本身与 404 不挂面包屑（首页无上级、404 不给不存在的页面宣称
+// 层级，与 R12b/R12e 移除口径一致）；独立 script#edt-breadcrumb 存放，
+// 不进 WebApplication 那份 JSON-LD 的按页改写范围。
+const syncBreadcrumb = (to, url) => {
+  const tool = url ? getToolByPath(to.path) : null
+  const pageName = tool ? tool.name : to.name === 'About' ? '关于' : null
+  let el = document.querySelector('#edt-breadcrumb')
+  if (!pageName || !url) {
+    el?.remove()
+    return
+  }
+  if (!el) {
+    el = document.createElement('script')
+    el.id = 'edt-breadcrumb'
+    el.type = 'application/ld+json'
+    document.head.appendChild(el)
+  }
+  el.textContent = JSON.stringify(
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: '首页',
+          item: SITE_ORIGIN + '/'
+        },
+        { '@type': 'ListItem', position: 2, name: pageName, item: url }
+      ]
+    },
+    null,
+    2
+  )
+}
+
 // 按当前路由同步 canonical 与 og:url（R12b）：旧版守卫只更新标题/描述，
 // canonical 恒为 index.html 写死的首页地址——各工具页在爬虫眼里全是
 // 首页的重复页，可能被合并索引。404 页则移除这两项：给不存在的 URL
@@ -243,11 +284,13 @@ const syncCanonical = (to) => {
     removeMetaAll('twitter:url')
     syncHreflang(to)
     syncJsonLd(to)
+    syncBreadcrumb(to)
     return
   }
   const url = SITE_ORIGIN + (to.path === '/' ? '/' : to.path)
   syncHreflang(to, url)
   syncJsonLd(to, url)
+  syncBreadcrumb(to, url)
   if (!linkElement) {
     linkElement = document.createElement('link')
     linkElement.setAttribute('rel', 'canonical')

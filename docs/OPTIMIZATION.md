@@ -1104,3 +1104,11 @@ R12 小盘点续项：`public/sitemap.xml` 的 74 条 URL 只有 loc/lastmod/cha
 - 处理：`sitemap.xml` 的 urlset 补 `xmlns:xhtml` 命名空间声明，每条 `<url>` 在 loc 后补两行 `<xhtml:link rel="alternate" hreflang="zh-CN" href="该页 URL"/>` 与 `hreflang="x-default"`（href 与本条 loc 逐字相同），文件 13,547→29,038 B（+15,491 B，149 行纯插入）；loc/lastmod/changefreq/priority 与顺序一字未改。
 - 边界：xhtml:link 只被搜索引擎读取，不改任何运行时行为；HTML 头的 hreflang 与守卫按页同步（R12ca/R12ct）不变，三处口径一致（单语言、两条同值、等于 canonical）。将来新增页面时须同步补这两行；将来若真推出多语言版本，须把各版本真实 URL 分别写入、不得再共用同一 URL（已在本节留痕）。按 R12bt 口径，本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod（页面内容未变、仅补通道标注，且 lastmod 本就是 2026-11-29 同日）。
 - 等价证据：改后文件经 XML 解析校验通过、74 条 url 每条恰有两条 xhtml:link 且 hreflang/href 与本条 loc 逐项一致、diff 为纯插入（原有行零改动）；test 构建 exit=0 且产物 sitemap.xml 与源文件逐字一致；无头 Chrome 冒烟核对 HTML 通道 hreflang 按页同步无回归、JSON-LD 按页同步/404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上 sitemap 须返回 XML 且内容与本地一致（验收结果见台账）。
+
+## R12dg 落地（2026-11-29，BreadcrumbList 面包屑结构化数据按页同步）
+
+R12 小盘点续项：本站的结构化数据只有一份 WebApplication JSON-LD（R12e 起由守卫按页同步 url/description），从没有 BreadcrumbList——渲染型爬虫与搜索结果无从得知工具页在站内的层级，只能把 72 个工具页当孤立页面。与 R12e 同族，这次缺的是页面层级关系的结构化声明本身。
+
+- 处理：路由守卫新增 `syncBreadcrumb`（在 `syncCanonical` 内、`syncJsonLd` 之后调用）：工具页与关于页生成独立的 `script#edt-breadcrumb`（BreadcrumbList，两级 ListItem——position 1「首页」指向站点根、position 2 为当前页名与当前页规范 URL），工具名取 tools-config 的 `getToolByPath`、关于页固定为「关于」；SPA 跳转时按新页重写，首页与 NotFound 时移除。主 bundle 增量 +512 B（dist 2,172,863→2,173,375 B、198 文件）。
+- 边界：分类没有独立页面（首页 chips 只是筛选、无分类 URL），不硬造「首页 › 分类 › 工具」的中间层假链接，只声明真实存在的两级；面包屑是独立 script、不进 WebApplication JSON-LD 的模板恢复逻辑（404 时两份各自移除、离开 404 时各自恢复，冒烟已覆盖该交叉）。本轮改的是运行时守卫而非静态页面内容，按 R12bt 口径不同步刷新 JSON-LD dateModified 与 sitemap lastmod（落地同为 2026-11-29）。将来若分类真有了独立页面，须把面包屑扩为三级并同步复核本节口径。
+- 等价证据：无头 Chrome 冒烟 16/16（脚本 diag-tools/edt-r12dg-smoke.js：首页无面包屑、工具页两级逐项正确、SPA 跳 Cron 跟随、关于页为「关于」、404 两份 JSON-LD 均移除、从 404 返回工具页两份均正确恢复且 WebApplication 未被面包屑脚本顶替、回首页面包屑移除、桌面/390px 无溢出、无 pageerror）；test 构建 exit=0（验收结果见台账）；部署后线上主 bundle 须与本地一致（验收结果见台账）。
