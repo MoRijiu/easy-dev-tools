@@ -1016,3 +1016,11 @@ R12 小盘点续项：`public/opensearch.xml`（R12bw 落地，R12cm–R12cq 先
 - 处理：`opensearch.xml` 在既有 text/html Url 后补一行自引用 Url：`type="application/opensearchdescription+xml"`、`rel="self"`、`template` 为正式域名下的 `/opensearch.xml`（与 `index.html` 的 `<link rel="search">` 发现声明指向同一文件、同一正式域名口径），文件 861→978 B（+117 B）；其余元素一字未改，搜索结果模板与 `?q={searchTerms}` 落地搜索行为不变。
 - 边界：自引用 Url 只被 OpenSearch 消费方读取，不改任何运行时行为；opensearch.xml 是独立静态描述文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。将来描述文件路径或正式域名变更时，须与 index.html 的 search 发现链接一并同步复核本行（已在本节留痕）。
 - 等价证据：改后文件经 XML 解析校验通过、两条 Url 的 type/rel/template 逐项核对（结果模板逐字未变、自引用指向正式域名下同一文件）、其余元素与改前逐项相同；test 构建 exit=0 且产物 opensearch.xml 与源文件逐字一致；无头 Chrome 冒烟核对 `/?q=json` 搜索落地无回归、首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 XML 且内容与本地一致（验收结果见台账）。
+
+## R12cv 落地（2026-11-29，Manifest 补 related_applications 空数组声明）
+
+R12 小盘点续项：`public/site.webmanifest` 早已声明 `prefer_related_applications: false`（不优先推荐原生应用、留在 Web 应用内），但从未声明该标志所依附的 `related_applications` 本身——W3C Web App Manifest 里 `prefer_related_applications` 只在与 `related_applications` 配套时才有意义：它表示「当存在相关原生应用时是否优先推荐它们」。本站的事实明确且无歧义：本站没有对应的原生应用，相关应用清单就是空清单，只是从未在 Manifest 通道里声明。与 R12 系列给同一事实补齐各通道声明同族，这次缺的是同一「无相关原生应用」事实在 Manifest 里的清单声明本身；不编造任何原生应用条目。
+
+- 处理：`site.webmanifest` 在 `prefer_related_applications` 后补 `"related_applications":[]`（空数组，与 prefer=false 配套：无相关应用可推荐、且即使将来有也不优先），文件 1,753→1,779 B（+26 B）；其余键一字未改、顺序不变。
+- 边界：related_applications 只被 PWA 安装/推荐逻辑读取，不改任何运行时行为；site.webmanifest 是独立静态描述文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。将来本站真推出原生应用时，须在此数组补真实条目并同步复核 prefer_related_applications 的取值（已在本节留痕）。
+- 等价证据：改后文件经 JSON 解析校验通过、related_applications 为空数组且与 prefer_related_applications:false 配套、除新增键外其余键与改前逐项相同；test 构建 exit=0 且产物 site.webmanifest 与源文件逐字一致；无头 Chrome 冒烟核对 Manifest 其余字段无回归、首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）。
