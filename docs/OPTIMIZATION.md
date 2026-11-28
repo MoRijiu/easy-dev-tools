@@ -976,3 +976,11 @@ R12 小盘点续项：站点没有 llms.txt——llmstxt.org 提出的这一约�
 - 处理：新增 `public/llms.txt`（9,437 B），内容由生成脚本（diag-tools/gen-llms.js）从唯一数据源 `src/router/tools-config.js` 直接生成、不手抄：H1 为站名、引用块摘要与 site.webmanifest 的 description 逐字一致、正文先列站点两页（首页/关于），再按 tools-config 的 5 个分组逐节列出全部 72 个工具（名称、正式域名链接、tools-config 的 description 短说明）。
 - 边界：llms.txt 是独立静态文件、不是页面，不进 sitemap，也不加无标准的发现 link（该约定本身只要求文件位于根路径）；按 R12bt 口径，本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。将来增删工具或改分组/说明时，须重跑生成脚本同步本文件、不得手改后与配置漂移（已在本节留痕）。它不改任何运行时行为。
 - 等价证据：生成后逐项核对——文件内 74 条链接（72 工具 + 首页 + 关于）与 sitemap.xml 的 74 条 loc 集合完全相等、无多无漏无重复，H2 分节与 tools-config 分组逐项一致，摘要与 Manifest description 逐字一致；test 构建 exit=0 且产物 llms.txt 与源文件逐字一致；无头 Chrome 冒烟核对首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 text/plain 且内容与本地一致（验收结果见台账）。
+
+## R12cq 落地（2026-11-29，OpenSearch 补 32×32 favicon 图标声明）
+
+R12 小盘点续项：`public/opensearch.xml` 在 R12co 补了 16×16 favicon 图标声明，但同一 `favicon.ico` 实测内含 16×16、32×32、48×48 三档，32 档从未在 OpenSearch 通道声明——浏览器在高分屏的小尺寸场景（32 CSS 像素级）显示本站搜索图标时，只能把 192 图大幅缩小或把 16 图放大凑数，没有与之匹配的中间档。与 R12co 同族，这次缺的是同一图标资产在搜索描述通道的 32 档声明本身；48 档属工具栏大图标场景、OpenSearch 小图标场景用不上，不编造式堆满。
+
+- 处理：`opensearch.xml` 在既有 16 Image 后补一行 32×32 Image：`width="32"`、`height="32"`、`type="image/x-icon"`、地址为正式域名下的 `/favicon.ico`（与 ICO 目录实测 32 档及 index.html 的 type 逐项一致），文件 764→861 B（+97 B）；其余元素一字未改，16/192 Image 与 Url 模板不变。
+- 边界：Image 只被 OpenSearch 消费方读取，不改任何运行时行为；opensearch.xml 是独立静态描述文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。将来 favicon.ico 的内含尺寸或格式变更时，须同步复核 16/32 两行（已在本节留痕）。
+- 等价证据：改后文件经 XML 解析校验通过、三条 Image 的尺寸/类型与对应文件实测逐项一致（ICO 目录含 16/32/48 三档、icon-192 为 192×192 PNG）、除新增行外其余元素与改前逐项相同；test 构建 exit=0 且产物 opensearch.xml 与源文件逐字一致；无头 Chrome 冒烟核对 `/?q=json` 搜索落地无回归、首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 XML 且内容与本地一致（验收结果见台账）。
