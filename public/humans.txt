@@ -9,5 +9,5 @@ Site: 极速开发工具箱 (Easy Dev Tools)
 URL: https://tools.morijiu.cn/
 Repository: https://github.com/MoRijiu/easy-dev-tools
 Language: zh-CN
-Technology: Vue 3, Vite, Vue Router
+Technology: Vue 3, Vite, Vue Router, qrcode, jsQR
 License: MIT
