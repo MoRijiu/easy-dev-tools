@@ -1072,3 +1072,11 @@ R12 小盘点续项：`public/opensearch.xml`（R12bw 落地，R12cm–R12da 先
 - 处理：`opensearch.xml` 在 `Attribution` 后补一行 `<Tags>开发工具 在线工具 JSON格式化 Base64编码 URL编码 时间戳转换 UUID生成器 二维码生成 密码生成器 哈希计算 图片压缩 开发者工具箱</Tags>`（Tags 按规范以空格分隔，词序与取值与 meta keywords/JSON-LD keywords 逐项一致、仅分隔符由逗号改为空格），文件 1,174→1,359 B（+185 B）；其余元素一字未改，两条 Url 模板、三条 Image、Language、Contact、LongName、Developer 与 Attribution 不变。
 - 边界：Tags 只被 OpenSearch 消费方读取，不改任何运行时行为；opensearch.xml 是独立静态描述文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。将来站点 keywords 变更时，须与 index.html 的 meta keywords 与 JSON-LD keywords 一并同步复核本行（已在本节留痕）。
 - 等价证据：改后文件经 XML 解析校验通过、Tags 的 12 个词与 meta keywords 逐项逐字一致、除新增行外其余内容与改前逐字相同；test 构建 exit=0 且产物 opensearch.xml 与源文件逐字一致；无头 Chrome 冒烟核对 `/?q=json` 搜索落地无回归、首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 XML 且内容与本地一致（验收结果见台账）。
+
+## R12dc 落地（2026-11-29，OpenSearch 补 AdultContent 成人内容声明）
+
+R12 小盘点续项：`public/opensearch.xml`（R12bw 落地，R12cm–R12db 先后补 Language/OutputEncoding、16/32 图标、rel=self 自引用、Contact、LongName、Developer、Attribution 与 Tags）从未声明 OpenSearch 1.1 定义的 `AdultContent` 元素——该元素声明搜索结果是否包含成人内容，安全搜索/家庭过滤类消费方据此对搜索提供方做内容分级；缺了它，消费方只能对本站的内容性质自行猜测。本站的事实明确且可核：72 个工具全部是开发工具（格式化/编解码/生成/加密/图片处理等），搜索结果即工具页，不含任何成人内容，取值 `false` 如实。与 R12cm–R12db 给同一文件补声明同族，这次缺的是同一内容性质事实在搜索描述通道里的声明本身；不新造口径。
+
+- 处理：`opensearch.xml` 在 `Tags` 后补一行 `<AdultContent>false</AdultContent>`，文件 1,359→1,396 B（+37 B）；其余元素一字未改，两条 Url 模板、三条 Image、Language、InputEncoding/OutputEncoding、Contact、LongName、Developer、Attribution 与 Tags 不变。
+- 边界：AdultContent 只被 OpenSearch 消费方读取，不改任何运行时行为；opensearch.xml 是独立静态描述文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。将来站点若引入任何成人内容（本站定位下不应发生），须同步改本元素为 true 并复核全站内容分级口径（已在本节留痕）。
+- 等价证据：改后文件经 XML 解析校验通过、AdultContent 值为 false 且与站点实际内容一致、除新增行外其余内容与改前逐字相同；test 构建 exit=0 且产物 opensearch.xml 与源文件逐字一致；无头 Chrome 冒烟核对 `/?q=json` 搜索落地无回归、首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 XML 且内容与本地一致（验收结果见台账）。
