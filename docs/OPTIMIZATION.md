@@ -1128,3 +1128,11 @@ R12 小盘点续项：`index.html` 的 JSON-LD（WebApplication）里 `author` �
 - 处理：两处 Organization 各在 `url` 后补一行 `"email": "1092257069@qq.com"`（值与上述五处逐字一致），`index.html` 10,566→10,642 B（+76 B，两行纯插入）；其余字段一字未改，两处 Organization 的其余键与顺序不变。
 - 边界：email 只被结构化数据消费方读取，不改任何运行时行为；路由守卫的 syncJsonLd 经 JSON 解析后回写、只改写顶层 url/description/softwareVersion/featureList，author/publisher 对象原样保留，404 移除与模板恢复逻辑不受影响。落地日 2026-11-29 与现行 JSON-LD `dateModified`、sitemap `lastmod` 同日，按 R12bt 口径无需再刷新日期。将来联系邮箱变更时，须与关于页、页脚、humans.txt、security.txt 与 OpenSearch Contact 一并同步复核这两行（已在本节留痕）。
 - 等价证据：改后 JSON-LD 经 JSON 解析校验通过、author 与 publisher 的 email 均与关于页 mailto 逐字一致、diff 为纯插入（2 行新增 0 行删除）；test 构建 exit=0 且产物 index.html 与源文件一致；无头 Chrome 冒烟核对工具页 JSON-LD 的两处 email 保留且 url/description 按页同步无回归、面包屑无回归、404 移除与恢复无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上 index.html 须与本地一致（验收结果见台账）。
+
+## R12dj 落地（2026-11-29，JSON-LD Organization 补 sameAs 仓库地址）
+
+R12 小盘点续项：`index.html` 的 JSON-LD 里 `author` 与 `publisher` 两处 Organization 的 `sameAs` 只有组织维护者的 GitHub 主页一条，没有本站代码仓库——结构化数据消费方从组织实体出发无从定位到仓库。本站仓库地址早已在多个公开通道里声明且口径一致：`humans.txt` 的 Repository、WebApplication 顶层 `sameAs` 与 `license`（指向仓库内 LICENSE），唯独两处 Organization 的 sameAs 缺这一条。与 R12di 给 Organization 补 email 同族，这次缺的是同一仓库事实在组织实体通道里的声明本身；不引入任何此前未公开的地址。
+
+- 处理：两处 Organization 的 `sameAs` 各在 GitHub 主页后补第二条 `"https://github.com/MoRijiu/easy-dev-tools"`（值与 humans.txt Repository 及顶层 sameAs 逐字一致），`index.html` 10,642→10,732 B（+90 B，两行各改一行、纯追加数组元素）；其余字段一字未改。
+- 边界：sameAs 只被结构化数据消费方读取，不改任何运行时行为；路由守卫的 syncJsonLd 只改写顶层字段，author/publisher 对象原样保留，404 移除与模板恢复逻辑不受影响。落地日 2026-11-29 与现行 JSON-LD `dateModified`、sitemap `lastmod` 同日，按 R12bt 口径无需再刷新日期。将来仓库迁移或改名时，须与 humans.txt Repository、顶层 sameAs/license 一并同步复核这两处（已在本节留痕）。
+- 等价证据：改后 JSON-LD 经 JSON 解析校验通过、两处 sameAs 均为两条且第二条与 humans.txt Repository 逐字一致、author 与 publisher 仍逐字一致、diff 仅两行；test 构建 exit=0 且产物 index.html 与源文件一致；无头 Chrome 冒烟核对工具页 JSON-LD 的两处 sameAs 保留且 url/description 按页同步无回归、面包屑无回归、404 移除与恢复无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上 index.html 须与本地一致（验收结果见台账）。
