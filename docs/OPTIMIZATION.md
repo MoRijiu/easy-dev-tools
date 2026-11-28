@@ -1136,3 +1136,11 @@ R12 小盘点续项：`index.html` 的 JSON-LD 里 `author` 与 `publisher` 两�
 - 处理：两处 Organization 的 `sameAs` 各在 GitHub 主页后补第二条 `"https://github.com/MoRijiu/easy-dev-tools"`（值与 humans.txt Repository 及顶层 sameAs 逐字一致），`index.html` 10,642→10,732 B（+90 B，两行各改一行、纯追加数组元素）；其余字段一字未改。
 - 边界：sameAs 只被结构化数据消费方读取，不改任何运行时行为；路由守卫的 syncJsonLd 只改写顶层字段，author/publisher 对象原样保留，404 移除与模板恢复逻辑不受影响。落地日 2026-11-29 与现行 JSON-LD `dateModified`、sitemap `lastmod` 同日，按 R12bt 口径无需再刷新日期。将来仓库迁移或改名时，须与 humans.txt Repository、顶层 sameAs/license 一并同步复核这两处（已在本节留痕）。
 - 等价证据：改后 JSON-LD 经 JSON 解析校验通过、两处 sameAs 均为两条且第二条与 humans.txt Repository 逐字一致、author 与 publisher 仍逐字一致、diff 仅两行；test 构建 exit=0 且产物 index.html 与源文件一致；无头 Chrome 冒烟核对工具页 JSON-LD 的两处 sameAs 保留且 url/description 按页同步无回归、面包屑无回归、404 移除与恢复无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上 index.html 须与本地一致（验收结果见台账）。
+
+## R12dk 落地（2026-11-29，favicon.svg 补 <title> 站名声明）
+
+R12 小盘点续项：`public/favicon.svg` 是全站主图标（index.html 首个 icon 声明、Manifest icons 里 sizes=any 的 SVG 条目均指向它），图形内容齐全却从未有 SVG 标准的 `<title>` 元素——无障碍工具与按图标标题识别来源的消费方读这份 SVG 时拿不到任何名称，只能看到图形。本站站名事实早已在各通道公开且口径一致：index.html 的 title/og:site_name、Manifest 的 name 与 JSON-LD 的 name 均为「极速开发工具箱」，唯独图标文件自身缺这一项。与 R12di/R12dj 给 JSON-LD 补声明同族，这次缺的是同一站名事实在主图标文件里的标题声明本身；不新造文案。`public/icons/mask-icon.svg` 是 Safari 固定标签的单色遮罩、只作剪影使用，不在本轮范围。
+
+- 处理：`favicon.svg` 在根元素后补一行 `<title>极速开发工具箱</title>`（值与上述各通道站名逐字一致），文件 1,119→1,158 B（+39 B，纯插入 1 行）；渐变、图形与尺寸一字未改。
+- 边界：`<title>` 只被 SVG 消费方读取，不改图标渲染与任何运行时行为；favicon.svg 是独立静态文件、不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod（落地同为 2026-11-29）。将来站名变更时，须与 index.html title、Manifest name 与 JSON-LD name 一并同步复核本行（已在本节留痕）。
+- 等价证据：改后文件经 XML 解析校验通过、title 为根元素首个子元素且值与站名逐字一致、diff 为纯插入；test 构建 exit=0 且产物 favicon.svg 与源文件逐字一致；无头 Chrome 冒烟核对首页/工具页 JSON-LD 与面包屑按页同步无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 SVG 且内容与本地一致（验收结果见台账）。
