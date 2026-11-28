@@ -195,6 +195,34 @@ const syncRobots = (to) => {
   )
 }
 
+// hreflang 语言版本按页同步（R12ct）：index.html 静态写死两条
+// hreflang（zh-CN 与 x-default）恒指首页，与 R12b 修过的 canonical
+// 同病——各工具页的语言版本声明全指向首页地址，爬虫会把工具页的
+// zh-CN 版本误认成首页；404 页更不该宣称语言版本。已知路由时把
+// 两条同步为当前页 URL（本站单语言，两条取值与 canonical 一致），
+// 404 时移除，离开 404 时按固定语言清单重建。
+const HREFLANGS = ['zh-CN', 'x-default']
+const syncHreflang = (to, url) => {
+  if (to.name === 'NotFound' || !url) {
+    document
+      .querySelectorAll('link[rel="alternate"][hreflang]')
+      .forEach((el) => el.remove())
+    return
+  }
+  HREFLANGS.forEach((lang) => {
+    let el = document.querySelector(
+      `link[rel="alternate"][hreflang="${lang}"]`
+    )
+    if (!el) {
+      el = document.createElement('link')
+      el.setAttribute('rel', 'alternate')
+      el.setAttribute('hreflang', lang)
+      document.head.appendChild(el)
+    }
+    el.setAttribute('href', url)
+  })
+}
+
 const syncCanonical = (to) => {
   syncRobots(to)
   let linkElement = document.querySelector('link[rel="canonical"]')
@@ -213,10 +241,12 @@ const syncCanonical = (to) => {
     linkElement?.remove()
     ogUrlMeta?.remove()
     removeMetaAll('twitter:url')
+    syncHreflang(to)
     syncJsonLd(to)
     return
   }
   const url = SITE_ORIGIN + (to.path === '/' ? '/' : to.path)
+  syncHreflang(to, url)
   syncJsonLd(to, url)
   if (!linkElement) {
     linkElement = document.createElement('link')

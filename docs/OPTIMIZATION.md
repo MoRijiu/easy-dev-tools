@@ -1000,3 +1000,11 @@ R12 小盘点续项：`public/humans.txt`（R12bv 落地）的 SITE 段有 Site/
 - 处理：SITE 段首行补 `Last update: 2026/11/29`（humanstxt.org 惯例的 YYYY/MM/DD 格式，日期与 R12bt 校准口径一致），文件 300→324 B（+24 B）；TEAM 段与其余六行一字未改。
 - 边界：Last update 只被 humans.txt 读者与消费方读取，不改任何运行时行为；humans.txt 是独立静态文件、不是页面，不进 sitemap。按 R12bt 口径，本行日期与 JSON-LD dateModified、sitemap lastmod 同属「站点信息校准日」：将来任一处刷新校准日期时，须同步复核本行，避免三处日期再次漂移（已在本节留痕）。
 - 等价证据：改后文件逐行核对除新增行外与改前逐字相同、日期与 dateModified/lastmod/gpc lastUpdate 三处逐项一致（均为 2026-11-29）；test 构建 exit=0 且产物 humans.txt 与源文件逐字一致；无头 Chrome 冒烟核对首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 text/plain 且内容与本地一致（验收结果见台账）。
+
+## R12ct 落地（2026-11-29，hreflang 语言版本按页同步）
+
+R12 小盘点续项：`index.html` 的两条 hreflang（`zh-CN` 与 `x-default`，R12ca 落地）静态写死恒指首页，路由守卫从不改它们——R12b 已把 canonical 按页同步、R12c 已把分享 URL 按页同步，唯独 hreflang 漏网：72 个工具页的语言版本声明全指向首页地址，爬虫会把各工具页的 zh-CN 版本误认成首页；SPA 兜底的 404 页也顶着这两条，等于给不存在的页面宣称语言版本，与 R12b 给 404 移除 canonical 同病。
+
+- 处理：路由守卫新增 `syncHreflang(to, url)` 并接入 `syncCanonical`：已知路由时把两条 hreflang 同步为当前页 URL（本站单语言，两条取值与 canonical 一致，只取路径不带查询串/锚点）；404 时移除两条；离开 404 时按固定语言清单（zh-CN、x-default）重建并写入当前页 URL。`index.html` 静态值一字未改（首屏/无 JS 时仍为首页口径，与 canonical 静态口径一致）。
+- 边界：hreflang 只被搜索引擎消费，不改任何页面内行为；本站仍是单语言站点，不编造其他语言版本，两条取值始终相同且等于 canonical。落地日 2026-11-29 与现行 JSON-LD `dateModified`、sitemap `lastmod` 同日，按 R12bt 口径无需再刷新日期。将来新增真实语言版本时，须改 HREFLANGS 清单与各版本 URL 规则，不得再让多语言共用同一 URL（已在本节留痕）。
+- 等价证据：test 构建 exit=0；无头 Chrome 冒烟核对首页两条为根地址、工具页两条为该页地址、SPA 跳转跟随、404 两条移除、离开 404 后恢复为目标页地址、canonical/JSON-LD 无回归、双视口无溢出、无 pageerror（验收结果见台账）。
