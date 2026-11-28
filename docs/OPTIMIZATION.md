@@ -1144,3 +1144,11 @@ R12 小盘点续项：`public/favicon.svg` 是全站主图标（index.html 首�
 - 处理：`favicon.svg` 在根元素后补一行 `<title>极速开发工具箱</title>`（值与上述各通道站名逐字一致），文件 1,119→1,158 B（+39 B，纯插入 1 行）；渐变、图形与尺寸一字未改。
 - 边界：`<title>` 只被 SVG 消费方读取，不改图标渲染与任何运行时行为；favicon.svg 是独立静态文件、不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod（落地同为 2026-11-29）。将来站名变更时，须与 index.html title、Manifest name 与 JSON-LD name 一并同步复核本行（已在本节留痕）。
 - 等价证据：改后文件经 XML 解析校验通过、title 为根元素首个子元素且值与站名逐字一致、diff 为纯插入；test 构建 exit=0 且产物 favicon.svg 与源文件逐字一致；无头 Chrome 冒烟核对首页/工具页 JSON-LD 与面包屑按页同步无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 SVG 且内容与本地一致（验收结果见台账）。
+
+## R12dl 落地（2026-11-29，mask-icon.svg 补 <title> 站名声明）
+
+R12 小盘点续项：`public/icons/mask-icon.svg` 是 Safari 固定标签页的遮罩图标（index.html 以 `rel="mask-icon"` 声明），与主图标 favicon.svg（R12dk 已补 `<title>`）同为全站仅有的两份 SVG 图标，它却仍没有 SVG 标准的 `<title>`——无障碍工具与按图标标题识别来源的消费方读这份 SVG 时拿不到任何名称。R12dk 当时只处理了主图标、明确把 mask-icon 留在那一轮范围外，本轮补齐这最后一处。本站站名事实早已在各通道公开且口径一致：index.html 的 title/og:site_name、Manifest 的 name、JSON-LD 的 name 与 favicon.svg 的 `<title>` 均为「极速开发工具箱」，唯独遮罩图标文件自身缺这一项；不新造文案。
+
+- 处理：`mask-icon.svg` 在根元素后补一行 `<title>极速开发工具箱</title>`（值与上述各通道站名逐字一致），文件 746→785 B（+39 B，纯插入 1 行）；单色剪影图形、注释与尺寸一字未改。
+- 边界：`<title>` 只被 SVG 消费方读取，Safari 把该文件作单色遮罩剪影使用、渲染不受 title 影响，不改任何运行时行为；mask-icon.svg 是独立静态文件、不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod（落地同为 2026-11-29）。将来站名变更时，须与 index.html title、Manifest name、JSON-LD name 与 favicon.svg 的 `<title>` 一并同步复核本行（已在本节留痕）。至此全站两份 SVG 图标均有 `<title>`，后续轮次不应再在图标文件上编造新声明。
+- 等价证据：改后文件经 XML 解析校验通过、title 为根元素首个子元素且值与站名逐字一致、diff 为纯插入；test 构建 exit=0 且产物 mask-icon.svg 与源文件逐字一致；无头 Chrome 冒烟核对 mask-icon title 解析无误、首页/工具页 JSON-LD 与面包屑按页同步无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 SVG 且内容与本地一致（验收结果见台账）。

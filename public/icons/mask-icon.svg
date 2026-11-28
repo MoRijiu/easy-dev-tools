@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>极速开发工具箱</title>
   <!-- Safari 固定标签页遮罩图标：单色剪影，由 favicon.svg 的工具箱字形去掉渐变背景与多色填充导出 -->
   <g transform="translate(16, 18)">
     <rect x="-6" y="-2" width="12" height="8" rx="1" fill="#000"/>
