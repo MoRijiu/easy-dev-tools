@@ -1040,3 +1040,11 @@ R12 小盘点续项：`public/opensearch.xml`（R12bw 落地，R12cm–R12cq 先
 - 处理：`opensearch.xml` 在 `Description` 后补一行 `<Contact>1092257069@qq.com</Contact>`（OpenSearch 1.1 的 Contact 取纯邮箱地址、不带 mailto: 前缀，与 humans.txt 写法一致），文件 978→1,017 B（+39 B）；其余元素一字未改，两条 Url 模板、16/32/192 三条 Image 与 Language 不变。
 - 边界：Contact 只被 OpenSearch 消费方读取，不改任何运行时行为；opensearch.xml 是独立静态描述文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。将来维护者邮箱变更时，须与 humans.txt、security.txt 两处一并同步复核本行（已在本节留痕）。
 - 等价证据：改后文件经 XML 解析校验通过、Contact 值与 humans.txt/security.txt 两处逐字一致、两条 Url 与三条 Image 与改前逐项相同；test 构建 exit=0 且产物 opensearch.xml 与源文件逐字一致；无头 Chrome 冒烟核对 `/?q=json` 搜索落地无回归、首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 XML 且内容与本地一致（验收结果见台账）。
+
+## R12cy 落地（2026-11-29，OpenSearch 补 LongName 长名称声明）
+
+R12 小盘点续项：`public/opensearch.xml`（R12bw 落地，R12cm–R12cx 先后补 Language/OutputEncoding、16/32 图标、rel=self 自引用与 Contact）只有 OpenSearch 1.1 的 `ShortName`（极速开发工具箱，限 16 字符），从未声明同规范定义的 `LongName`（限 48 字符）——消费方在空间充足的搜索提供方列表与设置页只能显示短名，无从展示本站的完整名称。本站完整名称早已在多个公开通道里声明且口径一致：`index.html` 的 `og:title` 与 `twitter:title` 均为「极速开发工具箱 - 在线开发者工具集合」（19 字符、在 48 字符上限内），唯独搜索描述通道缺这一项。与 R12cm–R12cx 给同一文件补声明同族，这次缺的是同一完整名称在搜索描述通道里的声明本身；不新造名称。
+
+- 处理：`opensearch.xml` 在 `ShortName` 后补一行 `<LongName>极速开发工具箱 - 在线开发者工具集合</LongName>`（值与 og:title/twitter:title 逐字一致），文件 1,017→1,092 B（+75 B）；其余元素一字未改，两条 Url 模板、三条 Image、Language 与 Contact 不变。
+- 边界：LongName 只被 OpenSearch 消费方读取，不改任何运行时行为；opensearch.xml 是独立静态描述文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。将来站点完整名称变更时，须与 og:title、twitter:title 一并同步复核本行（已在本节留痕）。
+- 等价证据：改后文件经 XML 解析校验通过、LongName 值与 og:title/twitter:title 逐字一致且长度 19 在规范 48 字符上限内、其余元素与改前逐项相同；test 构建 exit=0 且产物 opensearch.xml 与源文件逐字一致；无头 Chrome 冒烟核对 `/?q=json` 搜索落地无回归、首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 XML 且内容与本地一致（验收结果见台账）。
