@@ -1032,3 +1032,11 @@ R12 小盘点续项：`public/site.webmanifest` 的 `shortcuts` 四条快捷方�
 - 处理：四条 shortcut 各在 `name` 后补 `description` 一行，值与 tools-config 对应工具的 `description` 逐字一致，文件 1,779→1,981 B（+202 B）；其余键与 shortcut 的 name/url/icons 一字未改、顺序不变。
 - 边界：description 只被 PWA 快捷菜单与无障碍消费方读取，不改任何运行时行为；site.webmanifest 是独立静态描述文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。将来任一工具在 tools-config 改说明或增删快捷方式时，须同步复核对应条目的 description（已在本节留痕）。
 - 等价证据：改后文件经 JSON 解析校验通过、四条 description 与 tools-config 逐项逐字一致、除新增 description 外其余键及 shortcut 的 name/url/icons 与改前逐项相同；test 构建 exit=0 且产物 site.webmanifest 与源文件逐字一致；无头 Chrome 冒烟核对 Manifest 其余字段无回归、首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）。
+
+## R12cx 落地（2026-11-29，OpenSearch 补 Contact 联系声明）
+
+R12 小盘点续项：`public/opensearch.xml`（R12bw 落地，R12cm–R12cq 先后补 Language/OutputEncoding、16/32 图标与 rel=self 自引用）从未声明 OpenSearch 1.1 定义的 `Contact` 元素——该元素给出搜索描述维护者的联系邮箱，消费方与搜索引擎在描述文件有问题时据此联系维护者。本站维护者邮箱早已在两个公开通道里声明且口径一致：`humans.txt` 的 TEAM 段 `Contact: 1092257069@qq.com` 与 `security.txt` 的 `Contact: mailto:1092257069@qq.com`，唯独搜索描述通道缺这一项。与 R12cm–R12cq 给同一文件补声明同族，这次缺的是同一联系事实在搜索描述通道里的声明本身；不引入任何此前未公开的地址。
+
+- 处理：`opensearch.xml` 在 `Description` 后补一行 `<Contact>1092257069@qq.com</Contact>`（OpenSearch 1.1 的 Contact 取纯邮箱地址、不带 mailto: 前缀，与 humans.txt 写法一致），文件 978→1,017 B（+39 B）；其余元素一字未改，两条 Url 模板、16/32/192 三条 Image 与 Language 不变。
+- 边界：Contact 只被 OpenSearch 消费方读取，不改任何运行时行为；opensearch.xml 是独立静态描述文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。将来维护者邮箱变更时，须与 humans.txt、security.txt 两处一并同步复核本行（已在本节留痕）。
+- 等价证据：改后文件经 XML 解析校验通过、Contact 值与 humans.txt/security.txt 两处逐字一致、两条 Url 与三条 Image 与改前逐项相同；test 构建 exit=0 且产物 opensearch.xml 与源文件逐字一致；无头 Chrome 冒烟核对 `/?q=json` 搜索落地无回归、首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 XML 且内容与本地一致（验收结果见台账）。
