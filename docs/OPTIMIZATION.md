@@ -1008,3 +1008,11 @@ R12 小盘点续项：`index.html` 的两条 hreflang（`zh-CN` 与 `x-default`�
 - 处理：路由守卫新增 `syncHreflang(to, url)` 并接入 `syncCanonical`：已知路由时把两条 hreflang 同步为当前页 URL（本站单语言，两条取值与 canonical 一致，只取路径不带查询串/锚点）；404 时移除两条；离开 404 时按固定语言清单（zh-CN、x-default）重建并写入当前页 URL。`index.html` 静态值一字未改（首屏/无 JS 时仍为首页口径，与 canonical 静态口径一致）。
 - 边界：hreflang 只被搜索引擎消费，不改任何页面内行为；本站仍是单语言站点，不编造其他语言版本，两条取值始终相同且等于 canonical。落地日 2026-11-29 与现行 JSON-LD `dateModified`、sitemap `lastmod` 同日，按 R12bt 口径无需再刷新日期。将来新增真实语言版本时，须改 HREFLANGS 清单与各版本 URL 规则，不得再让多语言共用同一 URL（已在本节留痕）。
 - 等价证据：test 构建 exit=0；无头 Chrome 冒烟核对首页两条为根地址、工具页两条为该页地址、SPA 跳转跟随、404 两条移除、离开 404 后恢复为目标页地址、canonical/JSON-LD 无回归、双视口无溢出、无 pageerror（验收结果见台账）。
+
+## R12cu 落地（2026-11-29，OpenSearch 补 rel=self 自引用声明）
+
+R12 小盘点续项：`public/opensearch.xml`（R12bw 落地，R12cm–R12cq 先后补 Language/OutputEncoding 与 16/32 图标）只有一条 `Url`——`type="text/html"` 的搜索结果模板，从未声明 OpenSearch 1.1 的自引用 `Url`（`type="application/opensearchdescription+xml"`、`rel="self"`）：该元素指向描述文件自身，消费方据此回查描述文件的更新版本；缺了它，已把本站添加为搜索引擎的浏览器无从按约定定位描述文件本身，只能靠当初添加时的缓存。与 R12cm–R12cq 给同一文件补声明同族，这次缺的是同一描述文件在搜索描述通道里的自引用声明本身。
+
+- 处理：`opensearch.xml` 在既有 text/html Url 后补一行自引用 Url：`type="application/opensearchdescription+xml"`、`rel="self"`、`template` 为正式域名下的 `/opensearch.xml`（与 `index.html` 的 `<link rel="search">` 发现声明指向同一文件、同一正式域名口径），文件 861→978 B（+117 B）；其余元素一字未改，搜索结果模板与 `?q={searchTerms}` 落地搜索行为不变。
+- 边界：自引用 Url 只被 OpenSearch 消费方读取，不改任何运行时行为；opensearch.xml 是独立静态描述文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。将来描述文件路径或正式域名变更时，须与 index.html 的 search 发现链接一并同步复核本行（已在本节留痕）。
+- 等价证据：改后文件经 XML 解析校验通过、两条 Url 的 type/rel/template 逐项核对（结果模板逐字未变、自引用指向正式域名下同一文件）、其余元素与改前逐项相同；test 构建 exit=0 且产物 opensearch.xml 与源文件逐字一致；无头 Chrome 冒烟核对 `/?q=json` 搜索落地无回归、首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 XML 且内容与本地一致（验收结果见台账）。
