@@ -1056,3 +1056,11 @@ R12 小盘点续项：`public/opensearch.xml`（R12bw 落地，R12cm–R12cy 先
 - 处理：`opensearch.xml` 在 `Contact` 后补一行 `<Developer>Mo_Rijiu</Developer>`（值与 humans.txt 的 Developer 逐字一致），文件 1,092→1,126 B（+34 B）；其余元素一字未改，两条 Url 模板、三条 Image、Language、Contact 与 LongName 不变。
 - 边界：Developer 只被 OpenSearch 消费方读取，不改任何运行时行为；opensearch.xml 是独立静态描述文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。将来开发维护者名称变更时，须与 humans.txt 一并同步复核本行（已在本节留痕）。
 - 等价证据：改后文件经 XML 解析校验通过、Developer 值与 humans.txt 逐字一致、其余元素与改前逐项相同；test 构建 exit=0 且产物 opensearch.xml 与源文件逐字一致；无头 Chrome 冒烟核对 `/?q=json` 搜索落地无回归、首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 XML 且内容与本地一致（验收结果见台账）。
+
+## R12da 落地（2026-11-29，OpenSearch 补 Attribution 署名声明）
+
+R12 小盘点续项：`public/opensearch.xml`（R12bw 落地，R12cm–R12cz 先后补 Language/OutputEncoding、16/32 图标、rel=self 自引用、Contact、LongName 与 Developer）从未声明 OpenSearch 1.1 定义的 `Attribution` 元素——该元素给出搜索结果的署名/版权归属，消费方在展示搜索结果时据此标注来源；缺了它，搜索描述通道里只有维护者（Developer）与联系方式（Contact），没有归属声明。本站的版权归属事实早已公开且口径统一：页脚与关于页均为「© <年份> morijiu.cn」，唯独搜索描述通道缺这一项。与 R12cx/R12cz 给同一文件补 Contact/Developer 同族，这次缺的是同一归属事实在搜索描述通道里的署名声明本身；不新造文案。
+
+- 处理：`opensearch.xml` 在 `Developer` 后补一行 `<Attribution>© 2026 morijiu.cn</Attribution>`（值与页脚/关于页的版权口径逐字一致，年份取当前年份 2026），文件 1,126→1,174 B（+48 B）；其余元素一字未改，两条 Url 模板、三条 Image、Language、Contact、LongName 与 Developer 不变。
+- 边界：Attribution 只被 OpenSearch 消费方读取，不改任何运行时行为；opensearch.xml 是独立静态描述文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod。将来年份滚动或版权口径变更时，须与页脚/关于页一并同步复核本行（已在本节留痕）。
+- 等价证据：改后文件经 XML 解析校验通过、Attribution 值与页脚/关于页版权口径逐字一致、其余元素与改前逐项相同；test 构建 exit=0 且产物 opensearch.xml 与源文件逐字一致；无头 Chrome 冒烟核对 `/?q=json` 搜索落地无回归、首页/工具页 JSON-LD 无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上该路径须返回 XML 且内容与本地一致（验收结果见台账）。
