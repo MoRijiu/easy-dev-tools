@@ -1448,3 +1448,14 @@ R12 小盘点续项：R12dr–R12es 二十八轮先后看过声明齐全、声�
 - 两次构建逐字一致：以 `VITE_APP_ENV=test` 在同一工作树连续构建两次（间隔约 20 秒、构建耗时分别为 19.74s 与 18.15s），两次产物均为 198 个文件、总计 2,181,142 B；逐文件比对 sha256 与 size 全一致、无一文件漂移，index.html 哈希同为 `0ff4cf7a…`，主 bundle 文件名同为 `js/index-CBubkMHE.js`，且与 R12es 基线逐字相同。
 
 结论：构建可重复性已无可立项的真实缺口，本轮为纯文档盘点（仅本节入仓），代码与产物零改动；将来引入任何构建期时间戳、随机数、绝对路径注入或开启 sourcemap 时，须以本轮审计脚本复跑两次构建逐文件比对为准。至此 R12 二十九个维度已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。
+
+## R12eu 收官盘点（2026-11-29，结构化文件可解析性一致性审计结论）
+
+R12 小盘点续项：R12dr–R12et 二十九轮先后看过声明齐全、声明对实测、通道间互洽、时效同值、运行时冒烟、色值、无障碍、SEO、隐私、性能、语言编码、依赖与构建配置、编辑器与版本控制声明、运行时版本、忽略规则、环境变量模板、README 结构、DESIGN 技术栈、工作区推荐、npm 元数据、社区健康文件、构建 CI、末尾换行、行尾空格、锁文件新鲜度、图片尺寸、工具清单与构建可重复性，本轮换到第三十个维度——看「全仓机器可读的结构化文件是否每一份都能被标准解析器解析、且根节点形态正确」。这类文件坏掉不会让页面报错，只会让对应的消费方静默失效：锁文件解析失败装不了依赖、Manifest 解析失败装不了 PWA、站点地图解析失败爬虫直接放弃、工作流解析失败 CI 不触发。此前各轮只逐份验过自己改动的那一个文件，从未把全仓结构化文件作为一类横扫。审计脚本（edt-r12eu-audit.py，以重复键即报错的严格口径解析 JSON）18/18 全过：
+
+- JSON 五份独立文件（`package.json`、`package-lock.json`、`public/site.webmanifest`、`public/.well-known/gpc.json`、`.vscode/extensions.json`）全部可解析、无重复键、根均为对象且各自标志键在位；`index.html` 内嵌的 JSON-LD 同样可解析、无重复键、`@type` 为 WebApplication 且带 `@context`。
+- XML 三份（`public/sitemap.xml`、`public/opensearch.xml`、`public/browserconfig.xml`）全部可解析、根元素与各自规范逐字相符（urlset / OpenSearchDescription / browserconfig）、均带 XML 声明。
+- YAML 一份（`.github/workflows/build.yml`）可解析、build 任务含 4 个 steps；PyYAML 按 YAML 1.1 把裸 `on:` 读成布尔键 True 属解析器口径、GitHub Actions 按自身规范处理触发器，本轮实测留痕、不作缺陷。
+- 构建产物侧同类文件（dist 的 Manifest、gpc.json 与三份 XML）拷贝后同样全部可解析，构建过程无损坏。
+
+结论：结构化文件可解析性已无可立项的真实缺口，本轮为纯文档盘点（仅本节入仓），代码与产物零改动；将来新增或改动任何 JSON/XML/YAML 结构化文件时，须以本轮审计脚本复跑为准。至此 R12 三十个维度已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。
