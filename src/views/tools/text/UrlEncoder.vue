@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="url-encoder">
     <h1>URL 编解码工具</h1>
     <p class="description">
