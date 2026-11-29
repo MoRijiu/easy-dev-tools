@@ -1176,3 +1176,11 @@ R12 小盘点续项：本站作者的公开主页事实早已在多个通道里�
 - 处理：`index.html` 在 License 段后补 `<!-- Author Profile -->` 与一行 `<link rel="me" href="https://github.com/MoRijiu" />`（href 与页脚/关于页链接及 JSON-LD Organization sameAs 首条逐字一致），文件 10,719→10,804 B（+85 B，3 行纯插入含空行与注释）；其余内容一字未改，rel="author"（humans.txt）与 rel="license" 保留、三者并存且语义各异。
 - 边界：rel="me" 只被身份消费方读取，不改任何运行时行为；路由守卫不碰它、各页（含 404）静态一致，与 canonical 等按页同步项不同族、不进守卫。落地日 2026-11-29 与现行 JSON-LD `dateModified`、sitemap `lastmod` 同日，按 R12bt 口径无需再刷新日期。将来作者主页变更时，须与页脚、关于页、JSON-LD sameAs 一并同步复核本行（已在本节留痕）。
 - 等价证据：改后文件经核对 rel="me" 恰一份且 href 与上述各通道逐字一致、JSON-LD 仍可解析、diff 为纯插入；test 构建 exit=0 且产物 index.html 与源文件一致；无头 Chrome 冒烟核对 rel="me" 在首页/工具页/404 均在位且单份、JSON-LD 与面包屑按页同步无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上 index.html 须与本地一致（验收结果见台账）。
+
+## R12dp 落地（2026-11-29，补 SECURITY.md 并在 security.txt 补 Policy 声明）
+
+R12 小盘点续项：本站的安全报告通道此前只有 `public/.well-known/security.txt`（RFC 9116）里的 `Contact` 邮箱一处事实，仓库里却没有任何安全政策文档：GitHub 的 Security 标签页无从展示报告方式，RFC 9116 定义的 `Policy` 字段（指向安全政策说明）也无目标可指——想按负责任披露流程报告问题的人，只能凭 security.txt 里一个邮箱自行摸索。报告邮箱本身早已在 security.txt、humans.txt、关于页与 OpenSearch Contact 等通道公开，缺的只是把「怎么报告、报告什么、修复口径」成文的政策文档本身；不引入任何此前未公开的联系方式。
+
+- 处理：新增根 `SECURITY.md`（1,016 B：支持版本口径为当前线上版本、报告方式为上述公开邮箱且注明勿公开提 Issue、请附复现步骤/影响范围、本站纯本地运行的背景说明）；`public/.well-known/security.txt` 在 `Canonical` 后补一行 `Policy: https://github.com/MoRijiu/easy-dev-tools/blob/main/SECURITY.md`（与 R12dh 的 rel="license" 同为指向仓库文件的 blob 地址口径），文件 156→228 B（+72 B，纯插入 1 行），Contact/Expires/Preferred-Languages/Canonical 一字未改。
+- 边界：SECURITY.md 是仓库文档、不入构建产物（不在 public/ 下），security.txt 的 Policy 只被安全消费方读取，均不改任何运行时行为。落地日 2026-11-29 与现行 JSON-LD `dateModified`、sitemap `lastmod` 同日，按 R12bt 口径无需刷新日期。将来报告邮箱或披露流程变更时，须与 security.txt Contact、humans.txt 与关于页一并同步复核本文件（已在本节留痕）。
+- 等价证据：security.txt 经逐行解析校验通过（五字段齐全、Expires 在未来、Policy 指向的 SECURITY.md 在仓内存在）；test 构建 exit=0 且产物 security.txt 与源逐字一致、SECURITY.md 不在 dist 内；无头 Chrome 冒烟核对首页/工具页 JSON-LD 与面包屑按页同步无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上 security.txt 须与本地一致（验收结果见台账）。
