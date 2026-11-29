@@ -9,13 +9,13 @@
       <!-- 模式选择 -->
       <div class="mode-section">
         <div class="mode-tabs">
-          <button 
+          <button
             :class="['mode-tab', { active: mode === 'encrypt' }]" :aria-pressed="mode === 'encrypt'"
             @click="mode = 'encrypt'"
           >
             <span class="icon" aria-hidden="true">🔒</span> 加密
           </button>
-          <button 
+          <button
             :class="['mode-tab', { active: mode === 'decrypt' }]" :aria-pressed="mode === 'decrypt'"
             @click="mode = 'decrypt'"
           >

@@ -8,7 +8,7 @@
     <div class="tool-container">
       <!-- 颜色预览区域 -->
       <div class="color-preview-section">
-        <div 
+        <div
           class="color-preview-box"
           :style="{ backgroundColor: currentHex }"
         >
@@ -16,8 +16,8 @@
         </div>
         <div class="color-picker-wrapper">
           <label for="color-picker-input">选择颜色:</label>
-          <input id="color-picker-input" aria-label="选择颜色" 
-            type="color" 
+          <input id="color-picker-input" aria-label="选择颜色"
+            type="color"
             v-model="pickerColor"
             @input="onColorPickerChange"
             class="color-picker"
@@ -67,8 +67,8 @@
             <input aria-label="HEX 颜色值"
               :aria-invalid="hexError ? 'true' : undefined"
               :aria-describedby="hexError ? 'color-hex-error' : undefined"
-              v-model="hexInput" 
-              type="text" 
+              v-model="hexInput"
+              type="text"
               class="color-input"
               placeholder="#FF5733"
               @input="onHexChange"

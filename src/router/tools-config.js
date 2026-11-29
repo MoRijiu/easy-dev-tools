@@ -1140,7 +1140,7 @@ export const getToolByPath = (path) => {
 // 生成路由配置
 export const generateRoutes = () => {
   const routes = []
-  
+
   toolGroups.forEach(group => {
     group.tools.forEach(tool => {
       if (tool.component) {
@@ -1153,7 +1153,7 @@ export const generateRoutes = () => {
       }
     })
   })
-  
+
   return routes
 }
 // 按关键词搜索工具：匹配名称/英文名/描述/关键词/别名/所属分类（大小写不敏感）

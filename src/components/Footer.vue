@@ -12,7 +12,7 @@
             <p class="footer-motto">{{ currentMotto }}</p>
           </div>
         </div>
-        
+
         <div class="footer-section">
           <h2 class="footer-title">快速链接</h2>
           <div class="footer-links">
@@ -142,11 +142,11 @@ onBeforeUnmount(() => {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, 
-    transparent 0%, 
-    #3b82f6 25%, 
-    #8b5cf6 50%, 
-    #ec4899 75%, 
+  background: linear-gradient(90deg,
+    transparent 0%,
+    #3b82f6 25%,
+    #8b5cf6 50%,
+    #ec4899 75%,
     transparent 100%
   );
   opacity: 0.6;

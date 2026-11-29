@@ -313,7 +313,7 @@ router.beforeEach((to, from, next) => {
   if (to.meta.title) {
     document.title = to.meta.title
   }
-  
+
   // 设置页面描述
   if (to.meta.description) {
     let descriptionMeta = document.querySelector('meta[name="description"]')
@@ -324,7 +324,7 @@ router.beforeEach((to, from, next) => {
     }
     descriptionMeta.content = to.meta.description
   }
-  
+
   // 设置关键词（R12f）：无关键词的路由（首页 route meta 与 NotFound）
   // 旧版「有才写、无则不动」会残留上一页工具的关键词——从工具页 SPA
   // 跳到 404，404 页会顶着上个工具的关键词（与 R12c 修过的分享文案
@@ -341,7 +341,7 @@ router.beforeEach((to, from, next) => {
   } else {
     document.querySelector('meta[name="keywords"]')?.remove()
   }
-  
+
   next()
 })
 

@@ -287,7 +287,7 @@ const copyOutput = async () => {
 // 语法高亮
 const highlightedJson = computed(() => {
   if (!outputJson.value) return '';
-  
+
   return outputJson.value
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')

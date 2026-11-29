@@ -204,21 +204,21 @@ onMounted(() => {
     height: 220px;
     margin: 1.5rem 0;
   }
-  
+
   .danmaku-wrapper {
     padding: 1.5rem 0;
   }
-  
+
   .danmaku-item {
     padding: 0.4rem 0.8rem;
     font-size: 0.85rem;
     margin: 0 0.3rem;
   }
-  
+
   .danmaku-icon {
     font-size: 1rem;
   }
-  
+
   .danmaku-mask {
     width: 100px;
   }
@@ -228,16 +228,16 @@ onMounted(() => {
   .danmaku-container {
     height: 180px;
   }
-  
+
   .danmaku-wrapper {
     padding: 1rem 0;
   }
-  
+
   .danmaku-item {
     padding: 0.3rem 0.6rem;
     font-size: 0.8rem;
   }
-  
+
   .danmaku-mask {
     width: 60px;
   }
