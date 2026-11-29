@@ -1200,3 +1200,13 @@ R12 小盘点收官：本轮对全站元数据/发现通道做了一次完整复
 - 已齐全、勿再堆声明的通道：OpenSearch 1.1 元素集（R12de 已确认齐全）；两份 SVG 图标的 `<title>`（R12dk/R12dl）；JSON-LD 的站点级字段与按页同步（R12e/R12dg 面包屑）；sitemap 的 hreflang 标注（R12df）；security.txt 五字段与 SECURITY.md（R12dp）；Manifest 与 iOS 主屏幕声明（R12s/R12u）。
 - 本轮实测复核、维持既有结论不立项的候选：① og-image 与 twitter-image 逐字相同（各 58,943 B、1200×630），属不同平台 URL 的预期副本，删任一会让对应平台分享卡片缺图（R11a/R11f 结论维持）；② favicon.ico 实测含 16/32/48 三档，OpenSearch 只声明 16/32——48 档属工具栏大图标场景、OpenSearch 小图标场景用不上（R12cq 结论维持）；③ Manifest 两张截图已于 R12ai 用 zopfli 重压缩（201,736 B / 72,960 B），无新收益可测；④ llms.txt 按 R12cp 口径只放根路径、不加无标准的发现 link（R12df 复核维持）；⑤ Twitter 卡片无宽高/类型子标签的通行规范，og:image 的 width/height/type 已声明，不编造非标准标签。
 - 边界：本节为纯文档盘点，代码与构建产物零改动；新功能继续暂停，下一方向待 morijiu 拍板。
+
+## R12ds 收官盘点（2026-11-29，跨通道一致性审计结论）
+
+R12 小盘点续项：R12dr 已确认元数据/发现通道的声明齐全，本轮换一个维度做完整复核——不看「声明有没有」，看「声明与事实对不对得上」：路由集合、静态文件集合与图片实测尺寸三类事实，逐项与 sitemap、llms.txt、Manifest、OpenSearch、browserconfig、og 与 JSON-LD 里的声明交叉核对。审计脚本逐项断言 16 项，全部通过，确认已无可立项的真实缺口；后续轮次不应为凑改动而改这些已对齐的值，事实变更（增删工具、换图、升版本）时按下列口径同步复核即可。
+
+- 路由与发现文件：`tools-config.js` 的 72 条工具路径 + 首页 + 关于页共 74 条，与 sitemap 的 74 条 `<loc>` 集合完全相等（无多无漏无重复），与 llms.txt 的 74 条链接集合亦完全相等；llms.txt 自述「72 个在线开发工具」与实际工具数一致。
+- 静态引用存在性：`index.html` 头引用的 8 个静态文件（favicon.ico/svg、apple-touch-icon.png、mask-icon.svg、opensearch.xml、site.webmanifest、humans.txt、browserconfig.xml）在 `public/` 下全部真实存在，无一指向缺失文件。
+- 图片尺寸声明：逐张读 PNG 的 IHDR 实测尺寸核对——Manifest 的 icons 与 screenshots 声明、og:image:width/height（1200×630）、JSON-LD 的 image/logo/screenshot 三组 ImageObject 宽高、apple-touch-icon（180×180）、browserconfig 磁贴图（150×150）全部与实测逐字一致；twitter-image 与 og-image 同尺寸（副本结论 R12dr 已维持）；OpenSearch 的 3 条 Image 声明（16/32 favicon.ico 档 + 192 PNG）与 ICO 内嵌档位及 icon-192 实测一致。
+- 组件接线与版本：72 条工具的懒加载 `import()` 路径全部解析到真实组件文件，无失效接线；JSON-LD 静态 `softwareVersion` 与 `package.json` 的 version 均为 1.0.0（运行时由 R12 系列既有机制按构建注入对齐）。
+- 边界：本节为纯文档盘点，代码与构建产物零改动；审计脚本为只读核对（逐项 PASS/FAIL 输出、任一不一致即非零退出），结论以脚本全过为准，不凭肉眼抽查。新功能继续暂停，下一方向待 morijiu 拍板。
