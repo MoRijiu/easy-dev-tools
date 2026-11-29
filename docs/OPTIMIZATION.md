@@ -1392,3 +1392,11 @@ R12 小盘点续项：R12dr–R12em 二十二轮先后看过声明齐全、声�
 - 处理：新增 `.github/workflows/build.yml`（585 B）：`push` 到 main 与全部 `pull_request` 时在 `ubuntu-latest` 上跑一条 build 任务——`actions/checkout@v4` 检出、`actions/setup-node@v4` 以 `node-version-file: .nvmrc` 取 Node 版本（与 R12ef 的版本声明单点同源、不在工作流里再写死一份）并启用 npm 缓存、`npm ci` 按 `package-lock.json` 精确装依赖、`npm run build` 构建校验。顶层 `permissions` 只给 `contents: read`；同分支重复触发以 concurrency 取消在途旧跑。
 - 边界：工作流只构建、不部署——不引用任何 secrets、不含任何部署/上传步骤，测试与生产环境的发布仍走既有人工流程；不在 public/ 下、不入构建产物，构建产物须与改前基线逐字一致才算成立，不改任何运行时行为。将来 Node 版本口径变更只改 `.nvmrc`（工作流自动跟随）；若新增测试脚本，须在本工作流补对应校验步（已在本节留痕）。
 - 等价证据：审计脚本改前 5/15（工作流缺失驱动十项 FAIL）、改后须 15/15 全过；test 构建 exit=0 且产物与基线逐字一致；无头 Chrome 冒烟核对首页/工具页无回归、双视口无溢出、无 pageerror；本轮 PR 的 Actions 检查须真实跑通（验收结果见台账）；部署后线上文件数与字节须与本地一致（验收结果见台账）。至此 R12 二十三个维度已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。
+
+## R12eo 落地（2026-11-29，存量文件末尾换行与 .editorconfig 声明对齐）
+
+R12 小盘点续项：R12dr–R12en 二十三轮先后看过声明齐全、声明对实测、通道间互洽、时效同值、运行时冒烟、色值、无障碍、SEO、隐私、性能、语言编码、依赖与构建配置、编辑器与版本控制声明、运行时版本、忽略规则、环境变量模板、README 结构、DESIGN 技术栈、工作区推荐、npm 元数据、社区健康文件与构建 CI，本轮换到第二十四个维度——看「R12ed 落地的 `.editorconfig` 里 `insert_final_newline = true` 这条声明，存量文件本身有没有照办」。审计实测：被跟踪的 202 个文本文件里有 9 个缺末尾换行（`public/favicon.svg`、`public/site.webmanifest`、`src/components/Danmaku.vue`、`Footer.vue`、`Header.vue`、`src/layouts/MainLayout.vue`、`src/router/index.js`、`src/views/About.vue`、`src/views/tools/text/JsonFormatter.vue`）——R12ed 当时已留痕「存量个别文件缺末尾换行属历史遗留、触及时自然收敛」，但编辑器只对被打开编辑的文件生效，这 9 个文件若一直没人编辑就会一直与声明不一致，且缺换行会让 `cat`/拼接类工具与部分 diff 工具多出噪音提示。
+
+- 处理：给上述 9 个文件各补一个末尾 LF（每文件恰 +1 字节、其余内容逐字未动，`git diff` 每文件只显示末行「No newline at end of file」标记消失）；不批量处理行尾空格（`trim_trailing_whitespace` 涉及 63 行、含模板属性与 CSS 续行，风险与噪音都更大，留待单独一轮按类别核对后再定，不在本轮范围）。
+- 边界：补换行是行为等价改动——Vue/JS 编译器、SVG XML 解析与 Manifest JSON 解析均忽略文件末尾的单个 LF；实测构建产物总文件数不变、总字节仅 +2（`favicon.svg` 与 `site.webmanifest` 两份静态拷贝各 +1），其余每个分块字节数与改前基线逐字相同，内容差异只有两类连锁改名：被改 `.vue` 文件的 scoped 样式 id（`data-v-*`，由文件内容哈希生成）随之变化、且模板属性与 CSS 选择器同步同变，以及引用这些分块的哈希文件名在其他分块里同步更新——渲染效果不变，验收以冒烟结果为准（见台账）。不改任何运行时逻辑。
+- 等价证据：审计脚本改前 2/3（仅末尾换行一项 FAIL、9 个文件点名）、改后 3/3 全过；test 构建 exit=0；无头 Chrome 冒烟核对首页/工具页无回归、双视口无溢出、无 pageerror；本轮 PR 的 Actions 检查须真实跑通；部署后线上文件数与字节须与本地一致（验收结果见台账）。至此 R12 二十四个维度已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。
