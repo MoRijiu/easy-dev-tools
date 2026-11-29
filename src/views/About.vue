@@ -122,7 +122,7 @@
           <p class="support-joke">
             （毕竟服务器也要吃饭的嘛 😄）
           </p>
-          
+
           <div class="qrcode-container">
             <div class="qrcode-item">
               <img src="@/assets/images/wx-qr.jpg" alt="微信赞赏码" class="qrcode-image" />
@@ -133,7 +133,7 @@
               <p class="qrcode-label">支付宝</p>
             </div>
           </div>
-          
+
           <p class="support-thanks">
             🙏 感谢每一位支持者！你们的鼓励是我最大的动力！
           </p>
@@ -484,29 +484,29 @@ useSeo({
   .hero-section h1 {
     font-size: 2rem;
   }
-  
+
   .subtitle {
     font-size: 1rem;
   }
-  
+
   .section {
     padding: 1.5rem;
   }
-  
+
   .section h2 {
     font-size: 1.5rem;
   }
-  
+
   .tech-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  
+
   .qrcode-container {
     flex-direction: column;
     align-items: center;
     gap: 1.5rem;
   }
-  
+
   .qrcode-image {
     width: 180px;
     height: 180px;

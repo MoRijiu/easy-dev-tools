@@ -3,7 +3,7 @@
  * @Date: 2025-11-27 20:11:09
  * @LastEditors: Do not edit
  * @LastEditTime: 2025-11-27 20:41:58
- * @Description: 
+ * @Description:
  * @FilePath: \easy-dev-tools\vite.config.js
  */
 import { defineConfig } from 'vite'
@@ -21,12 +21,12 @@ export default defineConfig({
     __APP_VERSION__: JSON.stringify(pkg.version),
     __APP_ENV__: JSON.stringify(appEnv)
   },
-  
+
   // 构建优化
   build: {
     // 生成源码映射，便于调试（生产环境可设为 false）
     sourcemap: false,
-    
+
     // 代码分割策略
     rollupOptions: {
       output: {
@@ -40,7 +40,7 @@ export default defineConfig({
         assetFileNames: '[ext]/[name]-[hash].[ext]'
       }
     },
-    
+
     // 压缩选项
     minify: 'terser',
     terserOptions: {
@@ -50,37 +50,37 @@ export default defineConfig({
         drop_debugger: true
       }
     },
-    
+
     // chunk 大小警告限制（KB）
     chunkSizeWarningLimit: 1000,
-    
+
     // 启用 CSS 代码分割
     cssCodeSplit: true,
-    
+
     // 静态资源处理
     assetsInlineLimit: 4096, // 小于 4KB 的资源内联为 base64
   },
-  
+
   // 服务器配置
   server: {
     port: 3000,
     open: true,
     cors: true
   },
-  
+
   // 预览服务器配置
   preview: {
     port: 4173,
     open: true
   },
-  
+
   // 路径别名
   resolve: {
     alias: {
       '@': resolve(__dirname, 'src')
     }
   },
-  
+
   // 优化依赖预构建
   optimizeDeps: {
     include: ['vue', 'vue-router']

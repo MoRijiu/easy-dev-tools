@@ -18,9 +18,9 @@ const handleUseExample = (example) => {
   <div class="examples">
     <h2><span aria-hidden="true">📝</span> 使用示例</h2>
     <div class="example-grid">
-      <div 
-        v-for="(example, index) in examples" 
-        :key="index" 
+      <div
+        v-for="(example, index) in examples"
+        :key="index"
         class="example-item"
       >
         <div class="example-header">

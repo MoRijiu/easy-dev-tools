@@ -17,9 +17,9 @@
         <button class="btn btn-danger" @click="clearAll">
           <span class="icon" aria-hidden="true">🗑️</span> 清空
         </button>
-        
+
         <div class="toolbar-divider"></div>
-        
+
         <div class="options">
           <div class="version-switch" role="group" aria-label="UUID 版本">
             <button type="button" :class="{ active: options.version === 'v4' }" :aria-pressed="options.version === 'v4'" @click="options.version = 'v4'">v4 随机</button>
@@ -54,15 +54,15 @@
 
       <!-- UUID 列表显示 -->
       <div class="uuid-output-section">
-        <ToolEditorPanel 
-          title="生成的 UUID" 
+        <ToolEditorPanel
+          title="生成的 UUID"
           :info="uuidList.length ? `${uuidList.length} 个 · ${options.version.toUpperCase()} · 全部唯一` : ''"
         >
           <div class="uuid-list-wrapper">
             <div v-if="uuidList.length" class="uuid-list">
-              <div 
-                v-for="(uuid, index) in uuidList" 
-                :key="index" 
+              <div
+                v-for="(uuid, index) in uuidList"
+                :key="index"
                 class="uuid-item"
               >
                 <code class="uuid-text">{{ uuid }}</code>
