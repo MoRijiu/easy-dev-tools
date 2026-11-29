@@ -1320,3 +1320,11 @@ R12 小盘点续项：R12dr–R12ed 十三轮看的分别是声明齐全、声�
 - 处理：新增根 `.gitattributes`（272 B）：`* text=auto eol=lf` 全局声明文本归一化为 LF（入库与检出口径一致、与 .editorconfig 的 end_of_line=lf 互证），`*.png`、`*.jpg`、`*.jpeg`、`*.ico` 四行显式声明 binary、不再靠启发式判定。`git add --renormalize` 对存量文件零改动，证明声明与实际状态逐项一致、不制造噪音 diff。
 - 边界：.gitattributes 是仓库协作配置、不在 public/ 下、不入构建产物，构建产物须与改前基线逐字一致才算成立；不改任何运行时行为。将来新增二进制格式（如字体、音视频）时须同步在此声明 binary。
 - 等价证据：审计脚本改前 3/4（仅 .gitattributes 缺失一项 FAIL）、改后须全过且 `git check-attr` 实测属性真被 Git 应用；test 构建 exit=0 且产物与基线逐字一致；无头 Chrome 冒烟核对首页/工具页无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上文件数与字节须与本地一致（验收结果见台账）。至此 R12 十四个维度已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。
+
+## R12ef 落地（2026-11-29，修正 Node 运行时版本声明一致性）
+
+R12 小盘点续项：R12dr–R12ee 十四轮看的分别是声明齐全、声明对实测、通道间互洽、时效同值、运行时全量冒烟、色值按角色同值、无障碍语义一致、逐页 SEO 元数据一致、隐私/纯本地运行一致、性能/懒加载一致、语言/编码一致、依赖/构建配置一致、编辑器一致性声明与版本控制一致性声明，本轮换到第十五个维度——看「运行时的版本要求有没有成文声明、且各处同值」。审计实测发现一处真实错误：README「环境要求」写 Node.js >= 16.0.0，但构建工具链 Vite 5.4 与 @vitejs/plugin-vue 5.2 的 engines 均为 `^18.0.0 || >=20.0.0`，Node 16 根本无法构建，照 README 准备环境必然失败；同时 package.json 无 engines 字段、仓库无 .nvmrc，版本要求只藏在 node_modules 的依赖声明里，npm/nvm 等工具无从校验或自动切换。
+
+- 处理：package.json 补 `engines`（node 与工具链 engines 逐字同值 `^18.0.0 || >=20.0.0`，npm `>=7.0.0` 与 README 既有口径及 lockfileVersion 3 的要求一致，npm 安装时会对不满足的 Node 版本给出明确警告）；新增根 `.nvmrc`（内容 `20`，即 engines 范围内推荐的 LTS 线，nvm 用户可直接 `nvm use`）；README 环境要求把 Node 一行改成与 engines 逐字同值并注明推荐 20 LTS 与 .nvmrc。不收紧到本机实测的 Node 24——那会无故排除 engines 允许的 18/20 用户；也不放宽 README 去迁就旧写法——事实以工具链为准。
+- 边界：engines/.nvmrc/README 均为仓库元数据、不入构建产物，构建产物须与改前基线逐字一致才算成立；不改任何运行时行为。将来升级 Vite 大版本时，须按本节口径同步复核三处：工具链 engines、package.json engines 与 README 环境要求须逐字同值，.nvmrc 须落在 engines 范围内。
+- 等价证据：审计脚本改前 4/10（engines/.nvmrc 缺失与 README 旧值共六项 FAIL）、改后须 12/12 全过；test 构建 exit=0 且产物与基线逐字一致；无头 Chrome 冒烟核对首页/工具页无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上文件数与字节须与本地一致（验收结果见台账）。至此 R12 十五个维度已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。
