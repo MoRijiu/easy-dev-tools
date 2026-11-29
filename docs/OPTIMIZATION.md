@@ -1221,3 +1221,12 @@ R12 小盘点续项：R12dr 看「声明有没有」、R12ds 看「声明与实�
 - 站内链接：Header/Footer/About 等处的静态 router-link 目标全部落在真实路由集合内，`/about#support` 的 hash 在 About 页有对应 `id="support"` 锚点；Manifest 4 条 shortcuts 全部指向真实工具路由；OpenSearch 的 Url 模板与 JSON-LD SearchAction 的 urlTemplate 同源指向 `/?q=`，且首页确实消费 `route.query.q`（不是空声明）。
 - 第三方来源与正式源：运行时动态加载的第三方脚本主机有且只有不蒜子 CDN 一家，index.html 的 dns-prefetch/preconnect 资源提示与该主机逐字对应（R12dq 口径复核无回归）；ICP 备案号全站只有一处取值（页脚）；运行时与 public 文件里无测试环境源泄漏、无 http:// 的本站 URL。
 - 边界：本节为纯文档盘点，代码与构建产物零改动；审计脚本为只读核对（逐项 PASS/FAIL 输出、任一不一致即非零退出），初版口径过宽误报的两项（工具示例邮箱、Markdown 生成链接的 aria-label）已按上文类别界定收紧并留痕，不算产品缺口。新功能继续暂停，下一方向待 morijiu 拍板。
+
+## R12du 收官盘点（2026-11-29，时效与日期一致性审计结论）
+
+R12 小盘点续项：R12dr 看「声明有没有」、R12ds 看「声明与实测对不对得上」、R12dt 看「各通道彼此对不对得上」，本轮再换一个维度——看「日期类声明是否同值且仍在有效期内」：全站带日期的声明（sitemap 的 lastmod、JSON-LD 的 dateModified、humans.txt 的 Last update、gpc.json 的 lastUpdate、security.txt 的 Expires 与各处版权年份）逐项交叉核对。审计脚本逐项断言 15 项，全部通过，确认已无可立项的真实缺口；后续轮次不应为凑改动而改这些已对齐的日期，内容变更时按 R12bt 口径刷新对应日期即可。
+
+- 同值性：sitemap 74 条 `<lastmod>` 只有一个 distinct 取值 2026-11-29，与 JSON-LD `dateModified`、humans.txt `Last update`（其斜杠格式 2026/11/29 归一化后）与 gpc.json `lastUpdate` 逐字相等；全量扫描 public 与 index.html 再无第二处取值不同的 dateModified/lastUpdate 类声明。该日期经日历校验为真实日期，且不晚于审计当日（Asia/Shanghai 2026-11-29）。
+- 有效期：security.txt 的 `Expires: 2027-11-28T00:00:00.000Z` 可解析、仍在未来，且距共同日期 364 天、在 RFC 9116「有效期宜小于一年」的口径内；到期前须连同 Contact/Policy 一并复核更新（R12dp 留痕口径）。
+- 版权年份：页脚与关于页的版权年份均由 `new Date().getFullYear()` 动态渲染、无写死年份（渲染冒烟实测与当前年份一致）；唯一写死年份的静态声明是 OpenSearch 的 Attribution「© 2026 morijiu.cn」，其年份与共同日期年份一致——将来跨年且站点内容再更新时，须随日期刷新一并复核这一处。仓库 LICENSE 的「Copyright (c) 2025 morijiu」是首次发表年份，属历史事实、不在本口径内，不随年份滚动改动。
+- 边界：本节为纯文档盘点，代码与构建产物零改动；审计脚本为只读核对（逐项 PASS/FAIL 输出、任一不一致即非零退出），结论以脚本全过为准，不凭肉眼抽查。至此 R12 的四个一致性维度（声明齐全 / 声明对实测 / 通道间互洽 / 时效同值）已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。
