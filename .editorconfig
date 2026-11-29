@@ -1,0 +1,15 @@
+# EditorConfig: https://editorconfig.org
+# 与全仓实际风格一致（UTF-8 / LF / 2 空格缩进，见 docs/OPTIMIZATION.md R12ed）
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Markdown 的行尾双空格是换行语法，不裁剪
+[*.md]
+trim_trailing_whitespace = false
