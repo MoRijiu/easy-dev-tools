@@ -1210,3 +1210,14 @@ R12 小盘点续项：R12dr 已确认元数据/发现通道的声明齐全，本
 - 图片尺寸声明：逐张读 PNG 的 IHDR 实测尺寸核对——Manifest 的 icons 与 screenshots 声明、og:image:width/height（1200×630）、JSON-LD 的 image/logo/screenshot 三组 ImageObject 宽高、apple-touch-icon（180×180）、browserconfig 磁贴图（150×150）全部与实测逐字一致；twitter-image 与 og-image 同尺寸（副本结论 R12dr 已维持）；OpenSearch 的 3 条 Image 声明（16/32 favicon.ico 档 + 192 PNG）与 ICO 内嵌档位及 icon-192 实测一致。
 - 组件接线与版本：72 条工具的懒加载 `import()` 路径全部解析到真实组件文件，无失效接线；JSON-LD 静态 `softwareVersion` 与 `package.json` 的 version 均为 1.0.0（运行时由 R12 系列既有机制按构建注入对齐）。
 - 边界：本节为纯文档盘点，代码与构建产物零改动；审计脚本为只读核对（逐项 PASS/FAIL 输出、任一不一致即非零退出），结论以脚本全过为准，不凭肉眼抽查。新功能继续暂停，下一方向待 morijiu 拍板。
+
+## R12dt 收官盘点（2026-11-29，外部引用与站内链接一致性审计结论）
+
+R12 小盘点续项：R12dr 看「声明有没有」、R12ds 看「声明与实测对不对得上」，本轮再换一个维度——看「各通道彼此对不对得上」：同一外部事实（联系邮箱、GitHub 仓库/主页、备案号、站点正式源、第三方来源）在页脚、关于页、HTML 头、JSON-LD、humans.txt、security.txt、OpenSearch 与 Manifest 等通道里的取值是否逐字一致，以及站内链接是否全部指向真实存在的路由与锚点。审计脚本逐项断言 20 项，全部通过，确认已无可立项的真实缺口；后续轮次不应为凑改动而改这些已对齐的值，事实变更（换邮箱、仓库迁移、备案变更、新增第三方来源）时按下列口径同步复核即可。
+
+- 联系邮箱：站点级文件（组件/布局/首页/关于页/index.html/public 静态文件）里有且只有一个邮箱地址，页脚与关于页的 `mailto:`、humans.txt 的 Contact、security.txt 的 Contact、OpenSearch 的 Contact 与 JSON-LD 两处 Organization 的 email 六处通道逐字一致。工具示例/预设数据里的示意地址（二维码生成的 mailto 示例输入、正则测试的样例文本）不冒充联系渠道、不在本口径内。
+- GitHub 引用：全站 GitHub URL 只有两类——作者主页与本站仓库（及其 /issues、/blob/main/LICENSE 子路径）；页脚、关于页、JSON-LD 顶层 sameAs/license、HTML 头 rel="license"/rel="me" 与两处 Organization sameAs 的指向逐项一致，无写错组织名、旧仓名或多余尾缀。
+- 外链安全与提示：Vue 模板内 8 条 `target="_blank"` 链接全部带 `rel="noopener noreferrer"` 与含「在新窗口打开」的 aria-label；Markdown 渲染生成的用户内容链接不强制 aria-label（链接文字即用户原文），但 rel 同样齐全。
+- 站内链接：Header/Footer/About 等处的静态 router-link 目标全部落在真实路由集合内，`/about#support` 的 hash 在 About 页有对应 `id="support"` 锚点；Manifest 4 条 shortcuts 全部指向真实工具路由；OpenSearch 的 Url 模板与 JSON-LD SearchAction 的 urlTemplate 同源指向 `/?q=`，且首页确实消费 `route.query.q`（不是空声明）。
+- 第三方来源与正式源：运行时动态加载的第三方脚本主机有且只有不蒜子 CDN 一家，index.html 的 dns-prefetch/preconnect 资源提示与该主机逐字对应（R12dq 口径复核无回归）；ICP 备案号全站只有一处取值（页脚）；运行时与 public 文件里无测试环境源泄漏、无 http:// 的本站 URL。
+- 边界：本节为纯文档盘点，代码与构建产物零改动；审计脚本为只读核对（逐项 PASS/FAIL 输出、任一不一致即非零退出），初版口径过宽误报的两项（工具示例邮箱、Markdown 生成链接的 aria-label）已按上文类别界定收紧并留痕，不算产品缺口。新功能继续暂停，下一方向待 morijiu 拍板。
