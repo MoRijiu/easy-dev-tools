@@ -1304,3 +1304,11 @@ R12 小盘点续项：R12dr–R12eb 十一轮看的分别是声明齐全、声�
 - 锁文件对清单：package-lock.json（lockfileVersion 3）根节点的 dependencies/devDependencies 与 package.json 逐字相等，七个依赖的锁定版本均在场（vue 3.5.25、vue-router 4.6.3、qrcode 1.5.4、jsqr 1.4.0、vite 5.4.21、@vitejs/plugin-vue 5.2.4、terser 5.44.1，均满足清单的 ^ 范围）；仓库只有 package-lock.json 一份锁文件，无 yarn.lock/pnpm-lock.yaml 并存。
 - 构建配置对接线：manualChunks 的 vue-vendor 分块（vue + vue-router）与 optimizeDeps.include 逐字一致；define 注入的 __APP_VERSION__（取 package.json 的 version=1.0.0）与 __APP_ENV__ 均被 src/config/version.js 实际消费，README 技术栈与 humans.txt 的 Technology 与运行时依赖 + Vite 的口径逐字一致（R12dm 结论复核无回归）。
 - 边界：别名移除是行为等价改动——被删的四个别名无任何引用，构建产物须与改前基线逐字一致（同哈希主 bundle、总体积不变）才算成立，验收以构建与冒烟结果为准（见台账）；审计脚本为只读核对（任一不一致即非零退出），改后须 32/32 全过。至此 R12 十二个维度已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。将来新增依赖或别名时，按本节口径同步复核：声明必被引用、引用必已声明、锁文件必同值。
+
+## R12ed 落地（2026-11-29，补 .editorconfig 编辑器一致性声明）
+
+R12 小盘点续项：R12dr–R12ec 十二轮看的分别是声明齐全、声明对实测、通道间互洽、时效同值、运行时全量冒烟、色值按角色同值、无障碍语义一致、逐页 SEO 元数据一致、隐私/纯本地运行一致、性能/懒加载一致、语言/编码一致与依赖/构建配置一致，本轮换到第十三个维度——看「仓库的编辑风格有没有成文声明、且与文件实际风格对得上」。审计实测：全仓被跟踪文本文件零 Tab、零 CRLF、dist 与 node_modules 均未入库且 .gitignore 已覆盖，实际风格统一为 UTF-8 / LF / 2 空格缩进；唯独没有任何成文声明——仓库无 .editorconfig（亦无 Prettier/ESLint 配置），换编辑器或新协作者只能靠猜，默认设置（Tab、 CRLF、4 空格）一保存就会制造整文件噪音 diff。
+
+- 处理：新增根 `.editorconfig`（382 B）：`root = true`，全局声明 charset=utf-8、end_of_line=lf、indent_style=space、indent_size=2、insert_final_newline=true、trim_trailing_whitespace=true，取值与上述实测风格逐项一致；Markdown 单独豁免 trim_trailing_whitespace（行尾双空格是换行语法）。不引入格式化工具、不批量重排存量文件（存量个别文件缺末尾换行/带行尾空格属历史遗留，本轮不制造噪音 diff，后续编辑触及时由 EditorConfig 自然收敛）。
+- 边界：.editorconfig 是仓库协作配置、不在 public/ 下、不入构建产物，构建产物须与改前基线逐字一致才算成立；不改任何运行时行为。将来若引入 Prettier/ESLint，须与本文件取值一并同步复核。
+- 等价证据：审计脚本改前 4/5（仅 .editorconfig 缺失一项 FAIL）、改后须全过；test 构建 exit=0 且产物与基线逐字一致；无头 Chrome 冒烟核对首页/工具页无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上文件数与字节须与本地一致（验收结果见台账）。至此 R12 十三个维度已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。
