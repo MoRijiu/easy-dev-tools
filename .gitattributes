@@ -1,0 +1,9 @@
+# Line endings: normalize text files to LF in the repo and on checkout,
+# regardless of the contributor's core.autocrlf setting.
+* text=auto eol=lf
+
+# Binary assets: never treat as text or apply line-ending conversion.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
