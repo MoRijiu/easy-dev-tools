@@ -1384,3 +1384,11 @@ R12 小盘点续项：R12dr–R12el 二十一轮先后看过声明齐全、声�
 - 处理：新增根 `CONTRIBUTING.md`（2,573 B），内容全部取自既有成文事实、不新造规则——环境一节 Node engines 与 package.json 逐字同值并注明 `.nvmrc` 推荐 20、四条脚本与 scripts 字段逐项对应、`.env.example` 用法与 R12eh 口径一致；项目口径一节写明纯前端本地运行不上传、运行时依赖只四个（与 DESIGN.md「依赖保持精简」同值）、设计规范指向 docs/DESIGN.md；新增工具一节写明 tools-config.js 为唯一数据源、核心逻辑放 src/utils 纯函数、页面放 src/views/tools 分组目录、静态文件须与配置同步；代码风格指向 `.editorconfig`；安全问题按 SECURITY.md 私下报告、不公开提 Issue；贡献以 MIT 授权。
 - 边界：CONTRIBUTING.md 是仓库文档、不在 public/ 下、不入构建产物，构建产物须与改前基线逐字一致才算成立；不改任何运行时行为。将来 engines、脚本、依赖面或工具注册路径变更时，须同步复核本文件（已在本节留痕）。
 - 等价证据：审计脚本改前 3/14（CONTRIBUTING 缺失驱动十一项 FAIL）、改后须 14/14 全过；test 构建 exit=0 且产物与基线逐字一致；无头 Chrome 冒烟核对首页/工具页无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上文件数与字节须与本地一致（验收结果见台账）。至此 R12 二十二个维度已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。
+
+## R12en 落地（2026-11-29，补 GitHub Actions 构建 CI）
+
+R12 小盘点续项：R12dr–R12em 二十二轮先后看过声明齐全、声明对实测、通道间互洽、时效同值、运行时冒烟、色值、无障碍、SEO、隐私、性能、语言编码、依赖与构建配置、编辑器与版本控制声明、运行时版本、忽略规则、环境变量模板、README 结构、DESIGN 技术栈、工作区推荐、npm 元数据与社区健康文件，本轮换到第二十三个维度——看「仓库成文的构建门槛有没有自动化校验兜底」。审计实测：`CONTRIBUTING.md` 明文要求「提交前确保 `npm run build` 构建通过」，本项目全部迭代也都以 PR 流程合入，但仓库 `.github/` 目录根本不存在、零自动化校验——构建是否通过全靠提交者手动自证，外部贡献者的 PR 或一时疏忽的改动可以带着构建失败直接合入 main，门槛只是纸面约定。
+
+- 处理：新增 `.github/workflows/build.yml`（585 B）：`push` 到 main 与全部 `pull_request` 时在 `ubuntu-latest` 上跑一条 build 任务——`actions/checkout@v4` 检出、`actions/setup-node@v4` 以 `node-version-file: .nvmrc` 取 Node 版本（与 R12ef 的版本声明单点同源、不在工作流里再写死一份）并启用 npm 缓存、`npm ci` 按 `package-lock.json` 精确装依赖、`npm run build` 构建校验。顶层 `permissions` 只给 `contents: read`；同分支重复触发以 concurrency 取消在途旧跑。
+- 边界：工作流只构建、不部署——不引用任何 secrets、不含任何部署/上传步骤，测试与生产环境的发布仍走既有人工流程；不在 public/ 下、不入构建产物，构建产物须与改前基线逐字一致才算成立，不改任何运行时行为。将来 Node 版本口径变更只改 `.nvmrc`（工作流自动跟随）；若新增测试脚本，须在本工作流补对应校验步（已在本节留痕）。
+- 等价证据：审计脚本改前 5/15（工作流缺失驱动十项 FAIL）、改后须 15/15 全过；test 构建 exit=0 且产物与基线逐字一致；无头 Chrome 冒烟核对首页/工具页无回归、双视口无溢出、无 pageerror；本轮 PR 的 Actions 检查须真实跑通（验收结果见台账）；部署后线上文件数与字节须与本地一致（验收结果见台账）。至此 R12 二十三个维度已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。
