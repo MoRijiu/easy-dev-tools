@@ -5,7 +5,7 @@
 ## 1. 技术栈
 
 - Vue 3.4 + Vue Router 4 + Vite 5，纯 JavaScript（无 TypeScript）。
-- 依赖保持精简：`vue`、`vue-router`、`qrcode`；新增依赖需说明必要性，优先原生实现。
+- 依赖保持精简：`vue`、`vue-router`、`qrcode`、`jsqr`；新增依赖需说明必要性，优先原生实现。
 - 工具注册表：`src/router/tools-config.js` 的 `toolGroups` 是工具列表、路由与 SEO 的单一数据源，新增工具只改此处并新增对应视图组件。
 
 ## 2. 目录约定
