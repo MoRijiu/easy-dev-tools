@@ -63,7 +63,7 @@ export const toolGroups = [
         component: () => import('../views/tools/text/Base64Encoder.vue'),
         meta: {
           title: 'Base64编解码工具 - 在线Base64编码解码',
-          description: '免费的在线Base64编解码工具，支持文本和文件的Base64编码解码',
+          description: '免费的在线Base64编解码工具，支持文本与文件编码解码、URL安全字母表，编码结果可一键复制，纯本地运行不上传服务器',
           keywords: 'Base64编码,Base64解码,Base64工具'
         }
       },
@@ -78,7 +78,7 @@ export const toolGroups = [
         component: () => import('../views/tools/text/UrlEncoder.vue'),
         meta: {
           title: 'URL编解码工具 - 在线URL编码解码',
-          description: '免费的在线URL编解码工具，支持URL参数编码解码',
+          description: '免费的在线URL编解码工具，提供参数（encodeURIComponent）、完整URL（encodeURI）与表单三种编码模式，纯本地运行不上传服务器',
           keywords: 'URL编码,URL解码,URL工具'
         }
       },
@@ -273,7 +273,7 @@ export const toolGroups = [
         component: () => import('../views/tools/text/MarkdownEditor.vue'),
         meta: {
           title: 'Markdown编辑器 - 在线Markdown实时预览',
-          description: '免费的在线Markdown编辑器，支持实时预览和导出',
+          description: '免费的在线Markdown编辑器，支持实时预览、代码语法高亮与工具栏快捷插入，可复制或导出HTML与Markdown文件，纯本地运行不上传服务器',
           keywords: 'Markdown编辑器,Markdown预览,Markdown工具'
         }
       },
@@ -432,7 +432,7 @@ export const toolGroups = [
         component: () => import('../views/tools/converter/TimestampConverter.vue'),
         meta: {
           title: '时间戳转换工具 - Unix时间戳转换',
-          description: '免费的在线时间戳转换工具，支持Unix时间戳与日期时间互转',
+          description: '免费的在线时间戳转换工具，支持Unix时间戳（秒/毫秒/微秒）与日期时间互转、日期选择器与当前时间一键获取，纯本地运行不上传服务器',
           keywords: '时间戳转换,Unix时间戳,时间戳工具'
         }
       },
@@ -762,7 +762,7 @@ export const toolGroups = [
         component: () => import('../views/tools/converter/ColorConverter.vue'),
         meta: {
           title: '颜色转换工具 - RGB HEX HSL颜色转换',
-          description: '免费的在线颜色转换工具，支持RGB、HEX、HSL等颜色格式互转',
+          description: '免费的在线颜色转换工具，支持HEX、RGB、HSL、HSV、CMYK、HWB六种格式互转（含透明度），粘贴任意格式自动识别，纯本地运行不上传服务器',
           keywords: '颜色转换,RGB转换,HEX转换,HSL转换'
         }
       },
@@ -822,7 +822,7 @@ export const toolGroups = [
         component: () => import('../views/tools/converter/UnitConverter.vue'),
         meta: {
           title: '单位转换工具 - 长度重量单位转换',
-          description: '免费的在线单位转换工具，支持长度、重量、温度等单位转换',
+          description: '免费的在线单位转换工具，支持长度、重量、温度、面积、体积、时间、速度、数据八大类单位精确换算，非法输入明确定位报错，纯本地运行不上传服务器',
           keywords: '单位转换,长度转换,重量转换,单位工具'
         }
       }
@@ -921,7 +921,7 @@ export const toolGroups = [
         component: () => import('../views/tools/generator/QrcodeGenerator.vue'),
         meta: {
           title: '二维码生成器 - 在线生成二维码',
-          description: '免费的在线二维码生成器，支持文本、链接转二维码',
+          description: '免费的在线二维码生成器，支持文本、链接转二维码，可调尺寸、边距、颜色与容错级别并嵌入Logo，生成后一键下载PNG图片，纯本地运行不上传服务器',
           keywords: '二维码生成器,QR码生成,二维码工具'
         }
       },
@@ -936,7 +936,7 @@ export const toolGroups = [
         component: () => import('../views/tools/generator/PasswordGenerator.vue'),
         meta: {
           title: '密码生成器 - 在线生成随机密码',
-          description: '免费的在线密码生成器，支持自定义长度和字符类型',
+          description: '免费的在线密码生成器，支持4–128位长度、批量生成与大小写字母/数字/符号组合，可排除指定字符，纯本地运行不上传服务器',
           keywords: '密码生成器,随机密码,密码工具'
         }
       },
@@ -966,7 +966,7 @@ export const toolGroups = [
         component: () => import('../views/tools/generator/LoremGenerator.vue'),
         meta: {
           title: '占位文本生成器 - Lorem Ipsum生成',
-          description: '免费的在线占位文本生成器，支持生成Lorem Ipsum文本',
+          description: '免费的在线占位文本生成器，支持按段落、句子、单词生成经典Lorem Ipsum与中文占位文，生成数量严格校验，纯本地运行不上传服务器',
           keywords: '占位文本,Lorem Ipsum,文本生成器'
         }
       }
@@ -990,7 +990,7 @@ export const toolGroups = [
         component: () => import('../views/tools/crypto/HashCalculator.vue'),
         meta: {
           title: '哈希计算工具 - MD5 SHA1 SHA256哈希',
-          description: '免费的在线哈希计算工具，支持MD5、SHA1、SHA256等算法',
+          description: '免费的在线哈希计算工具，支持MD5、SHA-1、SHA-256、SHA-384、SHA-512，可计算文本与本地文件并校验期望哈希，纯本地运行不上传服务器',
           keywords: '哈希计算,MD5,SHA1,SHA256,哈希工具'
         }
       },
@@ -1005,7 +1005,7 @@ export const toolGroups = [
         component: () => import('../views/tools/crypto/AesEncryption.vue'),
         meta: {
           title: 'AES加解密工具 - 在线AES加密解密',
-          description: '免费的在线AES加解密工具，支持AES对称加密解密',
+          description: '免费的在线AES加解密工具，支持AES-128/192/256密钥长度与CBC、GCM等加密模式，可选密文输出编码，纯本地运行不上传服务器',
           keywords: 'AES加密,AES解密,AES工具'
         }
       },
@@ -1089,7 +1089,7 @@ export const toolGroups = [
         component: () => import('../views/tools/image/ImageCompress.vue'),
         meta: {
           title: '图片压缩工具 - 在线压缩图片',
-          description: '免费的在线图片压缩工具，支持JPG、PNG等格式压缩',
+          description: '免费的在线图片压缩工具，支持JPG、PNG、WebP批量压缩，可调压缩质量与最大宽度，逐张对比压缩前后体积与节省比例，纯本地运行不上传服务器',
           keywords: '图片压缩,图片优化,图片工具'
         }
       },
@@ -1104,7 +1104,7 @@ export const toolGroups = [
         component: () => import('../views/tools/image/ImageConverter.vue'),
         meta: {
           title: '图片格式转换工具 - 在线转换图片格式',
-          description: '免费的在线图片格式转换工具，支持JPG、PNG、WebP等格式互转',
+          description: '免费的在线图片格式转换工具，支持JPG、PNG、WebP、GIF、BMP、ICO等格式批量互转，可调输出质量与尺寸，纯本地运行不上传服务器',
           keywords: '图片转换,格式转换,图片工具'
         }
       },
