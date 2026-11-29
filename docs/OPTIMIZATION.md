@@ -1168,3 +1168,11 @@ R12 小盘点续项：`index.html` 的 `<meta name="author">` 填的是站名「
 - 处理：`index.html` 的 meta author 由「极速开发工具箱」改为 `Mo_Rijiu`（值与上述四处逐字一致），文件 10,732→10,719 B（−13 B，单行修改）；其余内容一字未改，站名在 application-name/og:site_name 等处的声明保留。
 - 边界：meta author 只被元数据消费方读取，不改任何运行时行为；路由守卫不碰它、各页（含 404）静态一致。按 R12bt 口径，本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod（落地同为 2026-11-29）。将来作者署名变更时，须与页脚、关于页、humans.txt Developer 与 OpenSearch Developer 一并同步复核本行（已在本节留痕）。
 - 等价证据：改后 meta author 与四处公开口径逐字一致、diff 为单行；test 构建 exit=0 且产物 index.html 与源文件一致；无头 Chrome 冒烟核对首页/工具页/关于/404 的 meta author 均为 Mo_Rijiu 且单份、JSON-LD 与面包屑按页同步无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上 index.html 须与本地一致（验收结果见台账）。
+
+## R12do 落地（2026-11-29，index.html 补 rel="me" 作者主页声明）
+
+R12 小盘点续项：本站作者的公开主页事实早已在多个通道里声明且口径一致——页脚与关于页均链接 GitHub 主页 `https://github.com/MoRijiu`、JSON-LD 两处 Organization 的 `sameAs` 首条也是该地址——但 HTML 头里从未有 HTML 标准链接关系 `rel="me"`（表示「链接目标是作者本人/作者的身份主页」，身份验证与作者身份消费方据此认领页面归属）：只读页面头的身份消费方无从从页面本身确认作者主页，只能靠正文链接或结构化数据通道。HTML 头已有的 `rel="author"` 指向的是本站 humans.txt 作者信息文件、不是作者的外部身份主页，两者语义不同、不互替。与 R12dh 给同一文件补 rel="license" 同族，这次缺的是同一作者主页事实在 HTML 头链接关系通道里的声明本身；不引入任何此前未公开的地址。
+
+- 处理：`index.html` 在 License 段后补 `<!-- Author Profile -->` 与一行 `<link rel="me" href="https://github.com/MoRijiu" />`（href 与页脚/关于页链接及 JSON-LD Organization sameAs 首条逐字一致），文件 10,719→10,804 B（+85 B，3 行纯插入含空行与注释）；其余内容一字未改，rel="author"（humans.txt）与 rel="license" 保留、三者并存且语义各异。
+- 边界：rel="me" 只被身份消费方读取，不改任何运行时行为；路由守卫不碰它、各页（含 404）静态一致，与 canonical 等按页同步项不同族、不进守卫。落地日 2026-11-29 与现行 JSON-LD `dateModified`、sitemap `lastmod` 同日，按 R12bt 口径无需再刷新日期。将来作者主页变更时，须与页脚、关于页、JSON-LD sameAs 一并同步复核本行（已在本节留痕）。
+- 等价证据：改后文件经核对 rel="me" 恰一份且 href 与上述各通道逐字一致、JSON-LD 仍可解析、diff 为纯插入；test 构建 exit=0 且产物 index.html 与源文件一致；无头 Chrome 冒烟核对 rel="me" 在首页/工具页/404 均在位且单份、JSON-LD 与面包屑按页同步无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上 index.html 须与本地一致（验收结果见台账）。
