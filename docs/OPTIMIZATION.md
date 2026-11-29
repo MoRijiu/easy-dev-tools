@@ -1192,3 +1192,11 @@ R12 小盘点续项：全仓核查确认本站运行时加载的第三方来源�
 - 处理：`index.html` 在 charset 后补 `<!-- Resource Hints -->` 与两行——`<link rel="dns-prefetch" href="//cdn.busuanzi.cc" />`（href 与脚本的协议相对地址同口径）与 `<link rel="preconnect" href="https://cdn.busuanzi.cc" />`（本站为 HTTPS，preconnect 须带协议），文件 10,804→10,950 B（+146 B，3 行纯插入）；不带 `crossorigin`——统计脚本是经典脚本（no-cors 连接池），带上反而会另开一条用不上的连接。
 - 边界：脚本本身、版本与注入方式一字未动，仍为页脚挂载后 async 加载；资源提示只提前解析/建连，不新增任何请求与第三方暴露面（该 CDN 本就每页必连）。落地日 2026-11-29 与现行 JSON-LD `dateModified`、sitemap `lastmod` 同日，按 R12bt 口径无需刷新日期。将来若移除不蒜子统计或更换其 CDN，须一并删除这两行提示（已在本节留痕）。
 - 等价证据：改后两行提示在产物 index.html 中各恰一份且 href 正确、JSON-LD 仍可解析、diff 为纯插入；test 构建 exit=0 且产物 index.html 与源文件一致；无头 Chrome 冒烟核对提示在首页/工具页/404 均在位且单份、页脚统计脚本仍正常注入、JSON-LD 与面包屑按页同步无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上 index.html 须与本地一致（验收结果见台账）。
+
+## R12dr 收官盘点（2026-11-29，元数据通道审计结论）
+
+R12 小盘点收官：本轮对全站元数据/发现通道做了一次完整复核，逐项实测后确认已无可立项的真实缺口，后续轮次不应再在这些文件上编造新声明；有新事实（新工具、新联系方式、新资产）时按各节留痕口径同步即可。
+
+- 已齐全、勿再堆声明的通道：OpenSearch 1.1 元素集（R12de 已确认齐全）；两份 SVG 图标的 `<title>`（R12dk/R12dl）；JSON-LD 的站点级字段与按页同步（R12e/R12dg 面包屑）；sitemap 的 hreflang 标注（R12df）；security.txt 五字段与 SECURITY.md（R12dp）；Manifest 与 iOS 主屏幕声明（R12s/R12u）。
+- 本轮实测复核、维持既有结论不立项的候选：① og-image 与 twitter-image 逐字相同（各 58,943 B、1200×630），属不同平台 URL 的预期副本，删任一会让对应平台分享卡片缺图（R11a/R11f 结论维持）；② favicon.ico 实测含 16/32/48 三档，OpenSearch 只声明 16/32——48 档属工具栏大图标场景、OpenSearch 小图标场景用不上（R12cq 结论维持）；③ Manifest 两张截图已于 R12ai 用 zopfli 重压缩（201,736 B / 72,960 B），无新收益可测；④ llms.txt 按 R12cp 口径只放根路径、不加无标准的发现 link（R12df 复核维持）；⑤ Twitter 卡片无宽高/类型子标签的通行规范，og:image 的 width/height/type 已声明，不编造非标准标签。
+- 边界：本节为纯文档盘点，代码与构建产物零改动；新功能继续暂停，下一方向待 morijiu 拍板。
