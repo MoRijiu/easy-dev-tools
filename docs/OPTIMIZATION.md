@@ -1160,3 +1160,11 @@ R12 小盘点续项：`public/humans.txt`（R12bv 落地）的 SITE 段 `Technol
 - 处理：`humans.txt` 的 `Technology: Vue 3, Vite, Vue Router` 改为 `Technology: Vue 3, Vite, Vue Router, qrcode, jsQR`（qrcode/jsQR 写法与 package.json 的依赖名逐字一致），文件 324→338 B（+14 B，单行修改）；其余各行一字未改。
 - 边界：Technology 只被 humans.txt 消费方读取，不改任何运行时行为；humans.txt 是独立静态文件、不是页面，不进 sitemap，按 R12bt 口径本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod（落地同为 2026-11-29）。将来增删运行时依赖时，须与 README 技术栈与 package.json 一并同步复核本行（已在本节留痕）。
 - 等价证据：改后 Technology 四项与 README 技术栈四项及 package.json 依赖逐项一致、diff 为单行；test 构建 exit=0 且产物 humans.txt 与源文件逐字一致；无头 Chrome 冒烟核对首页/工具页 JSON-LD 与面包屑按页同步无回归、404 移除与恢复、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上 humans.txt 须返回 text/plain 且内容与本地一致（验收结果见台账）。
+
+## R12dn 落地（2026-11-29，meta author 对齐作者名）
+
+R12 小盘点续项：`index.html` 的 `<meta name="author">` 填的是站名「极速开发工具箱」——那是站点名称、已在 application-name/og:site_name/title 等多处声明，并不是作者。本站作者事实早已在四个公开通道里声明且口径一致：页脚「by Mo_Rijiu」、关于页「GitHub：@Mo_Rijiu」、`humans.txt` 的 `Developer: Mo_Rijiu` 与 OpenSearch 的 `<Developer>Mo_Rijiu</Developer>`，唯独 HTML 元数据通道把站名误作作者。与 R12cz 给 OpenSearch 补 Developer 同族，这次缺的是同一作者事实在 meta author 通道里的正确声明本身；不新造名称。
+
+- 处理：`index.html` 的 meta author 由「极速开发工具箱」改为 `Mo_Rijiu`（值与上述四处逐字一致），文件 10,732→10,719 B（−13 B，单行修改）；其余内容一字未改，站名在 application-name/og:site_name 等处的声明保留。
+- 边界：meta author 只被元数据消费方读取，不改任何运行时行为；路由守卫不碰它、各页（含 404）静态一致。按 R12bt 口径，本轮不同步刷新 JSON-LD dateModified 与 sitemap lastmod（落地同为 2026-11-29）。将来作者署名变更时，须与页脚、关于页、humans.txt Developer 与 OpenSearch Developer 一并同步复核本行（已在本节留痕）。
+- 等价证据：改后 meta author 与四处公开口径逐字一致、diff 为单行；test 构建 exit=0 且产物 index.html 与源文件一致；无头 Chrome 冒烟核对首页/工具页/关于/404 的 meta author 均为 Mo_Rijiu 且单份、JSON-LD 与面包屑按页同步无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上 index.html 须与本地一致（验收结果见台账）。
