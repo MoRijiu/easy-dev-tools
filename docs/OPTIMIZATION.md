@@ -1295,3 +1295,12 @@ R12 小盘点续项：R12dr–R12ea 十轮看的分别是声明齐全、声明�
 - 编码声明同值：index.html 的 charset=UTF-8 位于文件前 1024 字节内（规范要求范围内）；sitemap.xml 与 opensearch.xml 的 XML 声明均为 encoding="UTF-8"，OpenSearch 另有 InputEncoding/OutputEncoding 双 UTF-8；browserconfig.xml 写小写 utf-8，按 XML 规范编码名不区分大小写、属同值。
 - 实际编码对实测：src 与 public 下 184 个文本源文件全部可被严格 UTF-8 解码、无一处常见乱码模式（如 Ã 开头与 ï¿½ 序列）；U+FFFD 字面量只出现在 6 个文件的说明文案里（讲的正是「非法字节会被替换成 �」这件事本身，属有意字面量、非乱码）；BOM 除本轮修掉的 UrlEncoder.vue 外全仓为零。
 - 边界：除 UrlEncoder.vue 的 BOM 移除（3 字节、产物零变化）外，本节为纯文档盘点；审计脚本为只读核对（任一不一致即非零退出），结论以脚本 20/20 为准，不凭肉眼抽查。至此 R12 十一个维度已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。
+
+## R12ec 收官盘点（2026-11-29，依赖与构建配置一致性审计结论）
+
+R12 小盘点续项：R12dr–R12eb 十一轮看的分别是声明齐全、声明对实测、通道间互洽、时效同值、运行时全量冒烟、色值按角色同值、无障碍语义一致、逐页 SEO 元数据一致、隐私/纯本地运行一致、性能/懒加载一致与语言/编码一致，本轮换到第十二个维度——看「依赖清单与构建配置是否与代码实际用法逐项对得上」：声明的每个依赖是否真被引用、代码引用的每个外部包是否都已声明、锁文件与清单是否同值、构建配置里的每项设置是否真在生效。静态审计 32 项中 28 项直接通过，唯一真实缺口是路径别名：`vite.config.js` 定义了 5 个别名，实际只有 `@` 被全仓使用（626 处），`@components`、`@views`、`@assets`、`@composables` 四个别名自定义以来零引用（源码一律走 `@/...` 或相对路径），属误导后续维护者的死配置，本轮移除这 4 行、只留 `@`。
+
+- 依赖对用法：运行时依赖恰为 jsqr、qrcode、vue、vue-router 四个，且每个都确实在 src 中被 import（vue/vue-router 全站、qrcode 在二维码生成/解码、jsqr 在二维码解码）；src 中出现的裸导入只有这四个包，无任何未声明的外部引用；开发依赖恰为 @vitejs/plugin-vue、terser、vite 三个，分别由 vite.config 的插件导入、`minify: 'terser'`（含 drop_console/drop_debugger）与 dev/build/preview 三条脚本实际使用，无闲置开发依赖。
+- 锁文件对清单：package-lock.json（lockfileVersion 3）根节点的 dependencies/devDependencies 与 package.json 逐字相等，七个依赖的锁定版本均在场（vue 3.5.25、vue-router 4.6.3、qrcode 1.5.4、jsqr 1.4.0、vite 5.4.21、@vitejs/plugin-vue 5.2.4、terser 5.44.1，均满足清单的 ^ 范围）；仓库只有 package-lock.json 一份锁文件，无 yarn.lock/pnpm-lock.yaml 并存。
+- 构建配置对接线：manualChunks 的 vue-vendor 分块（vue + vue-router）与 optimizeDeps.include 逐字一致；define 注入的 __APP_VERSION__（取 package.json 的 version=1.0.0）与 __APP_ENV__ 均被 src/config/version.js 实际消费，README 技术栈与 humans.txt 的 Technology 与运行时依赖 + Vite 的口径逐字一致（R12dm 结论复核无回归）。
+- 边界：别名移除是行为等价改动——被删的四个别名无任何引用，构建产物须与改前基线逐字一致（同哈希主 bundle、总体积不变）才算成立，验收以构建与冒烟结果为准（见台账）；审计脚本为只读核对（任一不一致即非零退出），改后须 32/32 全过。至此 R12 十二个维度已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。将来新增依赖或别名时，按本节口径同步复核：声明必被引用、引用必已声明、锁文件必同值。

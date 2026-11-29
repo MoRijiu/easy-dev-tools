@@ -77,11 +77,7 @@ export default defineConfig({
   // 路径别名
   resolve: {
     alias: {
-      '@': resolve(__dirname, 'src'),
-      '@components': resolve(__dirname, 'src/components'),
-      '@views': resolve(__dirname, 'src/views'),
-      '@assets': resolve(__dirname, 'src/assets'),
-      '@composables': resolve(__dirname, 'src/composables')
+      '@': resolve(__dirname, 'src')
     }
   },
   
