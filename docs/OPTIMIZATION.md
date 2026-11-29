@@ -1368,3 +1368,11 @@ R12 小盘点续项：R12dr–R12ej 十九轮先后看过声明齐全、声明�
 - 处理：`.vscode/extensions.json` 的 recommendations 在 `Vue.volar` 后补 `EditorConfig.EditorConfig` 一项（扩展 ID 与 VS Code 市场发布者.名称逐字一致），文件 39→68 B；既有 Volar 推荐保留、无其他 VS Code 设置文件新增。
 - 边界：extensions.json 是仓库协作配置、不在 public/ 下、不入构建产物，构建产物须与改前基线逐字一致才算成立；不改任何运行时行为。将来新增其他编辑器配置（如 Prettier/ESLint 配置文件）时，须同步复核本推荐清单（已在本节留痕）。
 - 等价证据：审计脚本改前 7/8（仅 EditorConfig 推荐一项 FAIL）、改后须 8/8 全过；test 构建 exit=0 且产物与基线逐字一致；无头 Chrome 冒烟核对首页/工具页无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上文件数与字节须与本地一致（验收结果见台账）。至此 R12 二十个维度已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。
+
+## R12el 落地（2026-11-29，package.json 补齐 npm 描述性元数据）
+
+R12 小盘点续项：R12dr–R12ek 二十轮先后看过声明齐全、声明对实测、通道间互洽、时效同值、运行时冒烟、色值、无障碍、SEO、隐私、性能、语言编码、依赖与构建配置、编辑器与版本控制声明、运行时版本、忽略规则、环境变量模板、README 结构、DESIGN 技术栈与工作区推荐，本轮换到第二十一个维度——看「`package.json` 的描述性元数据与本站已公开声明的事实对不对得上」。审计实测：`package.json` 此前只有 name/private/version/license/engines/type/scripts 与依赖清单，没有 description、author、homepage、repository、bugs、keywords 六项标准 npm 元数据——但这六项事实全都早已在其他公开通道里声明且口径一致：站点描述在 index.html 的 meta description、作者 morijiu 在 README 作者节与 LICENSE 版权行、正式地址在 canonical 与 README 在线地址、仓库与 Issue 地址在页脚与各处 GitHub 链接、关键词在 meta keywords（12 词）。唯独 npm/工具链读取的这份清单本身缺位：包管理与仓库工具从 package.json 读不到项目是什么、作者是谁、主页与仓库在哪。
+
+- 处理：`package.json` 补六项，取值全部逐字取自上述既有公开通道、不新造任何信息——description 与 meta description 逐字一致；author 为 `morijiu`（与 README 作者节、LICENSE 版权行同值）；homepage 为 `https://tools.morijiu.cn/`（与 canonical 逐字一致）；repository 为 git 类型、url 按 npm 惯例写 `git+https://github.com/MoRijiu/easy-dev-tools.git`；bugs url 与页脚「问题反馈」链接逐字一致（`…/issues`）；keywords 为 meta keywords 按逗号拆分的 12 词、顺序不变。文件 514→1,301 B；既有字段一字未改、依赖清单未动。
+- 边界：六项均为描述性元数据、不入构建产物——`vite.config.js` 从 package.json 只消费 `pkg.version` 一项（审计已核），`package-lock.json` 根节点也只镜像 name/version 与依赖清单（license/engines 同样不在锁根节点，先例一致），补描述字段不产生锁文件漂移；构建产物须与改前基线逐字一致才算成立，不改任何运行时行为。将来站点描述、关键词、仓库地址或作者口径变更时，须同步复核本六项（已在本节留痕）。
+- 等价证据：审计脚本改前 4/12（六项缺失驱动八项 FAIL）、改后须 12/12 全过；test 构建 exit=0 且产物与基线逐字一致；无头 Chrome 冒烟核对首页/工具页无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上文件数与字节须与本地一致（验收结果见台账）。至此 R12 二十一个维度已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。

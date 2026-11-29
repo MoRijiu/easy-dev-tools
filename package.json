@@ -2,7 +2,31 @@
   "name": "easy-dev-tools",
   "private": true,
   "version": "1.0.0",
+  "description": "极速开发工具箱提供丰富的在线开发工具，包括JSON格式化、Base64编解码、URL编解码、时间戳转换、UUID生成、二维码生成、密码生成、哈希计算、图片压缩等实用工具，提升开发效率。",
+  "author": "morijiu",
   "license": "MIT",
+  "homepage": "https://tools.morijiu.cn/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MoRijiu/easy-dev-tools.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MoRijiu/easy-dev-tools/issues"
+  },
+  "keywords": [
+    "开发工具",
+    "在线工具",
+    "JSON格式化",
+    "Base64编码",
+    "URL编码",
+    "时间戳转换",
+    "UUID生成器",
+    "二维码生成",
+    "密码生成器",
+    "哈希计算",
+    "图片压缩",
+    "开发者工具箱"
+  ],
   "engines": {
     "node": "^18.0.0 || >=20.0.0",
     "npm": ">=7.0.0"
