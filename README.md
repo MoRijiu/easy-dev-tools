@@ -69,12 +69,15 @@ npm run preview
 ```
 easy-dev-tools/
 ├── public/             # 静态资源
+├── docs/               # 项目文档（需求 / 设计 / 优化台账）
 ├── src/
 │   ├── assets/         # 资源文件
 │   ├── components/     # 公共组件
 │   ├── composables/    # 组合式函数
+│   ├── config/         # 构建期静态配置（版本信息）
 │   ├── layouts/        # 布局组件
 │   ├── router/         # 路由配置
+│   ├── utils/          # 工具核心逻辑（纯函数）
 │   ├── views/          # 页面组件
 │   │   └── tools/      # 工具页面
 │   │       ├── text/       # 文本处理工具
