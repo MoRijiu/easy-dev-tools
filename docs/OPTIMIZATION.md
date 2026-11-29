@@ -1328,3 +1328,11 @@ R12 小盘点续项：R12dr–R12ee 十四轮看的分别是声明齐全、声�
 - 处理：package.json 补 `engines`（node 与工具链 engines 逐字同值 `^18.0.0 || >=20.0.0`，npm `>=7.0.0` 与 README 既有口径及 lockfileVersion 3 的要求一致，npm 安装时会对不满足的 Node 版本给出明确警告）；新增根 `.nvmrc`（内容 `20`，即 engines 范围内推荐的 LTS 线，nvm 用户可直接 `nvm use`）；README 环境要求把 Node 一行改成与 engines 逐字同值并注明推荐 20 LTS 与 .nvmrc。不收紧到本机实测的 Node 24——那会无故排除 engines 允许的 18/20 用户；也不放宽 README 去迁就旧写法——事实以工具链为准。
 - 边界：engines/.nvmrc/README 均为仓库元数据、不入构建产物，构建产物须与改前基线逐字一致才算成立；不改任何运行时行为。将来升级 Vite 大版本时，须按本节口径同步复核三处：工具链 engines、package.json engines 与 README 环境要求须逐字同值，.nvmrc 须落在 engines 范围内。
 - 等价证据：审计脚本改前 4/10（engines/.nvmrc 缺失与 README 旧值共六项 FAIL）、改后须 12/12 全过；test 构建 exit=0 且产物与基线逐字一致；无头 Chrome 冒烟核对首页/工具页无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上文件数与字节须与本地一致（验收结果见台账）。至此 R12 十五个维度已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。
+
+## R12eg 落地（2026-11-29，补 .gitignore 环境文件与系统文件忽略一致性）
+
+R12 小盘点续项：R12dr–R12ef 十五轮看的分别是声明齐全、声明对实测、通道间互洽、时效同值、运行时全量冒烟、色值按角色同值、无障碍语义一致、逐页 SEO 元数据一致、隐私/纯本地运行一致、性能/懒加载一致、语言/编码一致、依赖/构建配置一致、编辑器一致性声明、版本控制一致性声明与运行时版本声明一致，本轮换到第十六个维度——看「仓库忽略规则有没有覆盖不该入库的文件」。审计实测（`git check-ignore` 逐项探针）：node_modules、dist、.DS_Store 与 .env.local（靠 `*.local` 兜住）已被忽略，但 `.env`、`.env.production`、`.env.test`、`.env.development` 四类环境文件全部未被忽略——本项目构建靠 VITE_* 环境变量区分环境，环境文件一旦被误提交，里面的任何密钥都会进公开仓历史、删文件也删不掉；同时 Windows 的 Thumbs.db 与 Desktop.ini 未被忽略（.DS_Store 已覆盖 macOS、Windows 侧缺位），Windows 贡献者会带出系统文件噪音。
+
+- 处理：.gitignore 补环境文件段（`.env` + `.env.*`，并以 `!.env.example` 明确保留无密钥的示例模板可入库）与 Windows 系统文件两行（Thumbs.db、Desktop.ini）；其余既有规则不动。
+- 边界：.gitignore 是仓库协作配置、不在 public/ 下、不入构建产物，构建产物须与改前基线逐字一致才算成立；不改任何运行时行为。已被跟踪的文件不受 .gitignore 影响，本仓当前无被跟踪的环境文件、无需额外处理；将来若真有环境文件已被跟踪，须先 `git rm --cached` 再谈忽略。
+- 等价证据：审计脚本改前 6/12（四类环境文件与两个 Windows 系统文件共六项 FAIL）、改后须 12/12 全过且 `.env.example` 与 `.vscode/extensions.json` 仍可入库；test 构建 exit=0 且产物与基线逐字一致；无头 Chrome 冒烟核对首页/工具页无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上文件数与字节须与本地一致（验收结果见台账）。至此 R12 十六个维度已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。
