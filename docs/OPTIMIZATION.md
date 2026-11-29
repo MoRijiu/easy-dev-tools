@@ -1312,3 +1312,11 @@ R12 小盘点续项：R12dr–R12ec 十二轮看的分别是声明齐全、声�
 - 处理：新增根 `.editorconfig`（382 B）：`root = true`，全局声明 charset=utf-8、end_of_line=lf、indent_style=space、indent_size=2、insert_final_newline=true、trim_trailing_whitespace=true，取值与上述实测风格逐项一致；Markdown 单独豁免 trim_trailing_whitespace（行尾双空格是换行语法）。不引入格式化工具、不批量重排存量文件（存量个别文件缺末尾换行/带行尾空格属历史遗留，本轮不制造噪音 diff，后续编辑触及时由 EditorConfig 自然收敛）。
 - 边界：.editorconfig 是仓库协作配置、不在 public/ 下、不入构建产物，构建产物须与改前基线逐字一致才算成立；不改任何运行时行为。将来若引入 Prettier/ESLint，须与本文件取值一并同步复核。
 - 等价证据：审计脚本改前 4/5（仅 .editorconfig 缺失一项 FAIL）、改后须全过；test 构建 exit=0 且产物与基线逐字一致；无头 Chrome 冒烟核对首页/工具页无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上文件数与字节须与本地一致（验收结果见台账）。至此 R12 十三个维度已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。
+
+## R12ee 落地（2026-11-29，补 .gitattributes 版本控制一致性声明）
+
+R12 小盘点续项：R12dr–R12ed 十三轮看的分别是声明齐全、声明对实测、通道间互洽、时效同值、运行时全量冒烟、色值按角色同值、无障碍语义一致、逐页 SEO 元数据一致、隐私/纯本地运行一致、性能/懒加载一致、语言/编码一致、依赖/构建配置一致与编辑器一致性声明，本轮换到第十四个维度——看「版本控制层面的行尾与二进制判定有没有成文声明、且与文件实际状态对得上」。审计实测：被跟踪的 209 个文件里 197 个文本文件全部为 LF、零 CRLF，12 个二进制文件（PNG 9、JPG 2、ICO 1）；R12ed 已用 .editorconfig 约束编辑器侧，但仓库无 .gitattributes，Git 侧的行尾归一化与二进制判定全靠各客户端的 core.autocrlf 设置与内容启发式猜测——Windows 客户端在 autocrlf=true 时检出即把文本转 CRLF、一提交又转回 LF，往返噪音与误判风险都在。
+
+- 处理：新增根 `.gitattributes`（272 B）：`* text=auto eol=lf` 全局声明文本归一化为 LF（入库与检出口径一致、与 .editorconfig 的 end_of_line=lf 互证），`*.png`、`*.jpg`、`*.jpeg`、`*.ico` 四行显式声明 binary、不再靠启发式判定。`git add --renormalize` 对存量文件零改动，证明声明与实际状态逐项一致、不制造噪音 diff。
+- 边界：.gitattributes 是仓库协作配置、不在 public/ 下、不入构建产物，构建产物须与改前基线逐字一致才算成立；不改任何运行时行为。将来新增二进制格式（如字体、音视频）时须同步在此声明 binary。
+- 等价证据：审计脚本改前 3/4（仅 .gitattributes 缺失一项 FAIL）、改后须全过且 `git check-attr` 实测属性真被 Git 应用；test 构建 exit=0 且产物与基线逐字一致；无头 Chrome 冒烟核对首页/工具页无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上文件数与字节须与本地一致（验收结果见台账）。至此 R12 十四个维度已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。
