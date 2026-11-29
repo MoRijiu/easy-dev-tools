@@ -1286,3 +1286,12 @@ R12 小盘点续项：R12dr–R12dz 九轮看的分别是声明齐全、声明�
 - 首屏体积：主 bundle 81,195 B、vue-vendor 101,446 B、命令面板分块 5,405 B、主 CSS 30,262 B，首屏 JS+CSS 合计 218,308 B；index.html 无外部脚本 src、无外部字体/样式表链接（不蒜子为页脚挂载后动态注入、不阻塞首屏，与 R12dz 口径互证）。
 - 按需加载实测：无头 Chrome 中首页只请求主 bundle、vue-vendor 与 CommandPalette 三个 JS 分块、无任何工具分块；进 JSON 格式化页才加载其 JsonFormatter 分块及共享编辑器分块、且不加载二维码解码分块；全站最大分块 QrcodeDecoder（145,572 B，含 jsQR）只在进二维码解码页时才随 browser 共享分块一同加载——重型依赖没有摊进首屏或其他工具页。
 - 边界：本节为纯文档盘点，代码与构建产物零改动；审计与冒烟脚本均为只读核对（任一断言失败即非零退出），结论以脚本全过为准，不凭肉眼抽查。冒烟初版曾把 CommandPalette 误判为工具分块——它是全站命令面板的共享 UI 分块（5,405 B、首页本就提供 Ctrl+K 入口），按类别界定收紧后全过、非产品缺口，已留痕。至此 R12 十个维度已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。
+
+## R12eb 收官盘点（2026-11-29，语言与编码一致性审计结论）
+
+R12 小盘点续项：R12dr–R12ea 十轮看的分别是声明齐全、声明对实测、通道间互洽、时效同值、运行时全量冒烟、色值按角色同值、无障碍语义一致、逐页 SEO 元数据一致、隐私/纯本地运行一致与性能/懒加载一致，本轮换到第十一个维度——看「全站语言与字符编码声明是否处处同值、且与文件实际编码对得上」。静态审计 20 项全过，并顺手修掉一处真实不一致：`src/views/tools/text/UrlEncoder.vue` 文件头带 UTF-8 BOM（EF BB BF），是全仓 184 个文本源文件里唯一带 BOM 的一份，本轮移除其 3 字节 BOM 与全仓对齐；构建产物与改前逐字一致（同哈希主 bundle、总体积不变），证明 BOM 本就被编译器剥离、移除零行为变化。
+
+- 语言声明同值：站点语言在九个通道同为 zh-CN——html lang、JSON-LD inLanguage、Manifest lang、OpenSearch Language、sitemap hreflang（74 条 zh-CN + 74 条 x-default）、humans.txt Language、security.txt Preferred-Languages 与 index.html hreflang（zh-CN + x-default）；og:locale 的 zh_CN 是 Open Graph 规范要求的下划线形式、与 zh-CN 同值异写；Manifest dir=ltr 与中文从左到右的书写方向一致。
+- 编码声明同值：index.html 的 charset=UTF-8 位于文件前 1024 字节内（规范要求范围内）；sitemap.xml 与 opensearch.xml 的 XML 声明均为 encoding="UTF-8"，OpenSearch 另有 InputEncoding/OutputEncoding 双 UTF-8；browserconfig.xml 写小写 utf-8，按 XML 规范编码名不区分大小写、属同值。
+- 实际编码对实测：src 与 public 下 184 个文本源文件全部可被严格 UTF-8 解码、无一处常见乱码模式（如 Ã 开头与 ï¿½ 序列）；U+FFFD 字面量只出现在 6 个文件的说明文案里（讲的正是「非法字节会被替换成 �」这件事本身，属有意字面量、非乱码）；BOM 除本轮修掉的 UrlEncoder.vue 外全仓为零。
+- 边界：除 UrlEncoder.vue 的 BOM 移除（3 字节、产物零变化）外，本节为纯文档盘点；审计脚本为只读核对（任一不一致即非零退出），结论以脚本 20/20 为准，不凭肉眼抽查。至此 R12 十一个维度已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。
