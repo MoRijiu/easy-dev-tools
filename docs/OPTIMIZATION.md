@@ -1184,3 +1184,11 @@ R12 小盘点续项：本站的安全报告通道此前只有 `public/.well-know
 - 处理：新增根 `SECURITY.md`（1,016 B：支持版本口径为当前线上版本、报告方式为上述公开邮箱且注明勿公开提 Issue、请附复现步骤/影响范围、本站纯本地运行的背景说明）；`public/.well-known/security.txt` 在 `Canonical` 后补一行 `Policy: https://github.com/MoRijiu/easy-dev-tools/blob/main/SECURITY.md`（与 R12dh 的 rel="license" 同为指向仓库文件的 blob 地址口径），文件 156→228 B（+72 B，纯插入 1 行），Contact/Expires/Preferred-Languages/Canonical 一字未改。
 - 边界：SECURITY.md 是仓库文档、不入构建产物（不在 public/ 下），security.txt 的 Policy 只被安全消费方读取，均不改任何运行时行为。落地日 2026-11-29 与现行 JSON-LD `dateModified`、sitemap `lastmod` 同日，按 R12bt 口径无需刷新日期。将来报告邮箱或披露流程变更时，须与 security.txt Contact、humans.txt 与关于页一并同步复核本文件（已在本节留痕）。
 - 等价证据：security.txt 经逐行解析校验通过（五字段齐全、Expires 在未来、Policy 指向的 SECURITY.md 在仓内存在）；test 构建 exit=0 且产物 security.txt 与源逐字一致、SECURITY.md 不在 dist 内；无头 Chrome 冒烟核对首页/工具页 JSON-LD 与面包屑按页同步无回归、404 移除无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上 security.txt 须与本地一致（验收结果见台账）。
+
+## R12dq 落地（2026-11-29，index.html 补不蒜子 CDN 资源提示）
+
+R12 小盘点续项：全仓核查确认本站运行时加载的第三方来源只有一个——页脚 `Footer.vue` 在挂载后动态注入的不蒜子访问统计脚本（`//cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js`，全站每页必加载）。但 `index.html` 头里没有任何资源提示：浏览器要等应用挂载、页脚注入脚本时才发现这个来源，DNS 解析与 TLS 握手全部串行排在首屏之后，统计脚本的到达被这段握手白白推迟。
+
+- 处理：`index.html` 在 charset 后补 `<!-- Resource Hints -->` 与两行——`<link rel="dns-prefetch" href="//cdn.busuanzi.cc" />`（href 与脚本的协议相对地址同口径）与 `<link rel="preconnect" href="https://cdn.busuanzi.cc" />`（本站为 HTTPS，preconnect 须带协议），文件 10,804→10,950 B（+146 B，3 行纯插入）；不带 `crossorigin`——统计脚本是经典脚本（no-cors 连接池），带上反而会另开一条用不上的连接。
+- 边界：脚本本身、版本与注入方式一字未动，仍为页脚挂载后 async 加载；资源提示只提前解析/建连，不新增任何请求与第三方暴露面（该 CDN 本就每页必连）。落地日 2026-11-29 与现行 JSON-LD `dateModified`、sitemap `lastmod` 同日，按 R12bt 口径无需刷新日期。将来若移除不蒜子统计或更换其 CDN，须一并删除这两行提示（已在本节留痕）。
+- 等价证据：改后两行提示在产物 index.html 中各恰一份且 href 正确、JSON-LD 仍可解析、diff 为纯插入；test 构建 exit=0 且产物 index.html 与源文件一致；无头 Chrome 冒烟核对提示在首页/工具页/404 均在位且单份、页脚统计脚本仍正常注入、JSON-LD 与面包屑按页同步无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上 index.html 须与本地一致（验收结果见台账）。
