@@ -1376,3 +1376,11 @@ R12 小盘点续项：R12dr–R12ek 二十轮先后看过声明齐全、声明�
 - 处理：`package.json` 补六项，取值全部逐字取自上述既有公开通道、不新造任何信息——description 与 meta description 逐字一致；author 为 `morijiu`（与 README 作者节、LICENSE 版权行同值）；homepage 为 `https://tools.morijiu.cn/`（与 canonical 逐字一致）；repository 为 git 类型、url 按 npm 惯例写 `git+https://github.com/MoRijiu/easy-dev-tools.git`；bugs url 与页脚「问题反馈」链接逐字一致（`…/issues`）；keywords 为 meta keywords 按逗号拆分的 12 词、顺序不变。文件 514→1,301 B；既有字段一字未改、依赖清单未动。
 - 边界：六项均为描述性元数据、不入构建产物——`vite.config.js` 从 package.json 只消费 `pkg.version` 一项（审计已核），`package-lock.json` 根节点也只镜像 name/version 与依赖清单（license/engines 同样不在锁根节点，先例一致），补描述字段不产生锁文件漂移；构建产物须与改前基线逐字一致才算成立，不改任何运行时行为。将来站点描述、关键词、仓库地址或作者口径变更时，须同步复核本六项（已在本节留痕）。
 - 等价证据：审计脚本改前 4/12（六项缺失驱动八项 FAIL）、改后须 12/12 全过；test 构建 exit=0 且产物与基线逐字一致；无头 Chrome 冒烟核对首页/工具页无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上文件数与字节须与本地一致（验收结果见台账）。至此 R12 二十一个维度已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。
+
+## R12em 落地（2026-11-29，补 CONTRIBUTING.md 贡献指南）
+
+R12 小盘点续项：R12dr–R12el 二十一轮先后看过声明齐全、声明对实测、通道间互洽、时效同值、运行时冒烟、色值、无障碍、SEO、隐私、性能、语言编码、依赖与构建配置、编辑器与版本控制声明、运行时版本、忽略规则、环境变量模板、README 结构、DESIGN 技术栈、工作区推荐与 npm 元数据，本轮换到第二十二个维度——看「公开仓库的社区健康文件齐不齐、内容与仓库事实对不对得上」。审计实测：GitHub 社区健康文件里 README（>1 KB）、LICENSE（MIT、与 package.json 的 license 字段同值）、SECURITY.md（联系邮箱与 security.txt 的 Contact 逐字一致）三件齐备，唯独缺 `CONTRIBUTING.md`——外部协作者想修 Bug 或加工具时，无处得知本仓的 Node 版本要求、四条 npm 脚本、纯前端/依赖精简口径与新增工具的注册路径，只能靠翻 DESIGN.md 与源码猜。`.github/ISSUE_TEMPLATE`、PR 模板与 CODE_OF_CONDUCT 同样缺失，但无任何仓库通道引用它们、GitHub 亦只作可选建议，本轮不立项、不硬造。
+
+- 处理：新增根 `CONTRIBUTING.md`（2,573 B），内容全部取自既有成文事实、不新造规则——环境一节 Node engines 与 package.json 逐字同值并注明 `.nvmrc` 推荐 20、四条脚本与 scripts 字段逐项对应、`.env.example` 用法与 R12eh 口径一致；项目口径一节写明纯前端本地运行不上传、运行时依赖只四个（与 DESIGN.md「依赖保持精简」同值）、设计规范指向 docs/DESIGN.md；新增工具一节写明 tools-config.js 为唯一数据源、核心逻辑放 src/utils 纯函数、页面放 src/views/tools 分组目录、静态文件须与配置同步；代码风格指向 `.editorconfig`；安全问题按 SECURITY.md 私下报告、不公开提 Issue；贡献以 MIT 授权。
+- 边界：CONTRIBUTING.md 是仓库文档、不在 public/ 下、不入构建产物，构建产物须与改前基线逐字一致才算成立；不改任何运行时行为。将来 engines、脚本、依赖面或工具注册路径变更时，须同步复核本文件（已在本节留痕）。
+- 等价证据：审计脚本改前 3/14（CONTRIBUTING 缺失驱动十一项 FAIL）、改后须 14/14 全过；test 构建 exit=0 且产物与基线逐字一致；无头 Chrome 冒烟核对首页/工具页无回归、双视口无溢出、无 pageerror（验收结果见台账）；部署后线上文件数与字节须与本地一致（验收结果见台账）。至此 R12 二十二个维度已全收官，新功能继续暂停，下一方向待 morijiu 拍板；后续轮次继续先小盘点再定台阶、不硬造改动。
