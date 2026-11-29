@@ -37,7 +37,7 @@ UUID生成器、UUID解析、雪花ID解析/生成、Nano ID生成、ULID生成/
 
 ### 环境要求
 
-- Node.js >= 16.0.0
+- Node.js ^18.0.0 || >=20.0.0（与 Vite 5 的 engines 要求一致；推荐 20 LTS，仓库已带 `.nvmrc`）
 - npm >= 7.0.0
 
 ### 安装依赖
