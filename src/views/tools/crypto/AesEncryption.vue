@@ -62,7 +62,7 @@
             </button>
           </div>
         </div>
-        <input id="aes-secret-key" aria-label="密钥"
+        <input id="aes-secret-key" aria-label="密钥" autocomplete="off"
           :aria-invalid="aesInvalid('key') ? 'true' : undefined"
           :aria-describedby="aesInvalid('key') ? 'aes-status' : undefined"
           v-model="secretKey"
