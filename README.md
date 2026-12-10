@@ -14,12 +14,12 @@
 - 📱 **响应式设计** - 支持桌面端和移动端
 - 🎨 **简洁美观** - 清晰的界面设计，易于使用
 
-## 🛠️ 工具列表（共 72 个）
+## 🛠️ 工具列表（共 73 个）
 
 工具名称与分组以 `src/router/tools-config.js` 为准，与站内实际工具一一对应。
 
 ### 📝 文本处理（27 个）
-JSON格式化、JSON字符串转义、JSONPath查询、Base64编解码、URL编解码、URL解析、cURL解析、User Agent解析、HTTP状态码查询、MIME类型查询、键盘按键查询、常用端口查询、ASCII码查询、编码转换、Punycode转换、Luhn校验、摩尔斯电码编解码、Markdown编辑器、正则表达式测试、Unicode/HTML实体、命名格式转换、文本对比、文本统计、文本行工具、Markdown表格生成、全角半角转换、URL Slug生成
+JSON格式化、JSON字符串转义、JSONPath查询、Base64编解码、URL编解码、URL解析、cURL解析、User Agent解析、HTTP状态码查询、MIME类型查询、键盘按键查询、常用端口查询、语言代码对照、ASCII码查询、编码转换、Punycode转换、Luhn校验、摩尔斯电码编解码、Markdown编辑器、正则表达式测试、Unicode/HTML实体、命名格式转换、文本对比、文本统计、文本行工具、Markdown表格生成、全角半角转换、URL Slug生成
 
 ### 🔄 格式转换（27 个）
 时间戳转换、Cron表达式解析、进制转换、JSON/CSV互转、YAML/JSON互转、.env/JSON互转、SQL格式化、TOML/JSON 互转、XML格式化、CSS格式化、HTML格式化、CIDR子网计算器、IP地址工具、数据大小换算、时区转换、CSS单位换算、金额大写转换、JSON转TypeScript、日期计算器、SemVer版本工具、Docker Run转Compose、Chmod权限计算器、颜色转换、颜色对比度检查、CSS渐变生成器、CSS阴影生成器、单位转换

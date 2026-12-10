@@ -188,6 +188,21 @@ export const toolGroups = [
         }
       },
       {
+        id: 'language-codes',
+        name: '语言代码对照',
+        nameEn: 'language-codes',
+        icon: '🌐',
+        description: '按代码或语言名速查ISO 639-1/639-2/639-3语言代码对照',
+        aliases: ['language','语言','代码','iso639','639','语言代码','locale','yuyan','daima'],
+        path: '/text/language-codes',
+        component: () => import('../views/tools/text/LanguageCodes.vue'),
+        meta: {
+          title: '语言代码对照工具 - 在线速查ISO 639-1/639-2/639-3代码',
+          description: '免费的在线语言代码对照工具，按二/三字母代码、中文名、英文名或母语名速查ISO 639-1、639-2、639-3语言代码，书目代码单独标注，纯本地运行不上传服务器',
+          keywords: '语言代码,ISO 639,语言代码对照,639-1,639-2,639-3,BCP 47,locale代码'
+        }
+      },
+      {
         id: 'ascii-table',
         name: 'ASCII码查询',
         nameEn: 'ascii-table',

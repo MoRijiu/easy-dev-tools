@@ -2,7 +2,7 @@
 
 > 提供JSON格式化、Base64编解码、UUID生成器等丰富的在线开发工具，全部在浏览器本地运行。
 
-本站共 72 个在线开发工具，全部在浏览器本地运行，数据不上传服务器。以下按分类列出全部工具页，链接与站点地图（sitemap.xml）一致。
+本站共 73 个在线开发工具，全部在浏览器本地运行，数据不上传服务器。以下按分类列出全部工具页，链接与站点地图（sitemap.xml）一致。
 
 ## 站点
 
@@ -23,6 +23,7 @@
 - [MIME类型查询](https://tools.morijiu.cn/text/mime-type): 按扩展名或MIME类型速查对应关系与Content-Type
 - [键盘按键查询](https://tools.morijiu.cn/text/keycode-finder): 按任意键实时查看key/code/keyCode，附常用键码表
 - [常用端口查询](https://tools.morijiu.cn/text/port-finder): 按端口号或服务名速查常用端口、协议与安全提示
+- [语言代码对照](https://tools.morijiu.cn/text/language-codes): 按代码或语言名速查ISO 639-1/639-2/639-3语言代码对照
 - [ASCII码查询](https://tools.morijiu.cn/text/ascii-table): 速查ASCII码表四种进制，并支持文本与码值互转
 - [编码转换](https://tools.morijiu.cn/text/encoding-converter): 文本与Hex/Base32/Base58互转，UTF-8安全
 - [Punycode转换](https://tools.morijiu.cn/text/punycode): 中文/国际化域名与Punycode（xn--）互转，多行批量
